@@ -105,7 +105,7 @@
               <a
                 class="px-3.5 py-1.5 relative z-10 block transition-colors"
                 href="#work"
-                >Work</a
+                >Project</a
               >
             </li>
             <li>
@@ -818,19 +818,28 @@
 
           <div class="lg:flex-1 lg:flex lg:flex-col lg:justify-center">
             <!-- ══════════════════════════════════════════════════════════════════
-           CLID (FULL-WIDTH EDITORIAL ENTRY)
+           CLID (UNIFIED ASYMMETRICAL EDITORIAL ENTRY)
            ══════════════════════════════════════════════════════════════════ -->
             <article
-              class="project-entry project-trigger w-full border-b border-hairline editorial-surface reveal"
+              class="project-entry project-trigger w-full border-b border-hairline reveal"
               data-project-open="academic-scheduler"
               tabindex="0"
               role="button"
               aria-label="View Overview and Solution for CLID">
               <div class="grid w-full lg:grid-cols-12">
-                <!-- Left Editorial Column (8 Cols) -->
+                <!-- Left Editorial Column (7 Cols) -->
                 <div
-                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-14 py-9 lg:py-14 lg:col-span-8 lg:border-r border-hairline">
-                  <div>
+                  class="project-summary-panel relative overflow-hidden flex flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-14 py-9 lg:py-14 lg:col-span-7 lg:border-r border-hairline">
+                  <div class="project-hover-bg" aria-hidden="true">
+                    <img
+                      src="images/media__1781340880330.png"
+                      alt=""
+                      class="project-hover-img project-hover-img--ui"
+                      loading="lazy"
+                      decoding="async" />
+                    <div class="project-hover-scrim"></div>
+                  </div>
+                  <div class="relative z-10">
                     <div class="flex flex-wrap items-center gap-3">
                       <span class="badge-pill">Thesis Project</span>
                       <span
@@ -841,31 +850,68 @@
 
                     <h3
                       class="project-title-link display-section mt-5 text-[#0b0b0c] dark:text-[#f4f3ee]"
-                      style="font-size: clamp(2rem, 4.4vw, 4rem)">
+                      style="font-size: clamp(2.2rem, 5vw, 4.5rem)">
                       CLID
                     </h3>
 
                     <p
-                      class="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
-                      Web-based faculty loading and class scheduling system for
-                      CvSU Naic Campus built with React, PHP REST APIs, and
-                      MySQL—combining role-scoped load management, browser-side
-                      CSP backtracking with conflict checks, and transactional
-                      schedule saving.
+                      class="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+                      An online faculty loading and class scheduling system
+                      built for CvSU Naic Campus. It helps administrators and
+                      department chairs assign teachers, rooms, and class
+                      schedules faster while automatically preventing overlapping
+                      times or double-booked rooms.
                     </p>
                   </div>
                 </div>
 
-                <!-- Right Specification & Action Column (4 Cols) -->
+                <!-- Right Highlights & Action Column (5 Cols) -->
                 <div
-                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-7 lg:py-14 lg:col-span-4 border-t lg:border-t-0 border-hairline">
+                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-10 py-7 lg:py-14 lg:col-span-5 border-t lg:border-t-0 border-hairline editorial-surface">
                   <div>
                     <div
                       class="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-                      Technology Stack
+                      Key Features
                     </div>
+                    <ul
+                      class="mt-4 space-y-3 text-sm font-medium text-[#0b0b0c] dark:text-[#f4f3ee]">
+                      <li class="flex items-start gap-3">
+                        <span
+                          class="mt-0.5 font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          >&#8594;</span
+                        >
+                        <span
+                          >Automatically catches overlapping times, rooms, and
+                          instructor schedules before saving</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span
+                          class="mt-0.5 font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          >&#8594;</span
+                        >
+                        <span
+                          >Printable weekly timetables sorted by teacher, class
+                          section, and room</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span
+                          class="mt-0.5 font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          >&#8594;</span
+                        >
+                        <span
+                          >Organized by department so chairpersons easily manage
+                          teaching loads and school-year records</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div
+                    class="mt-8 flex flex-col gap-4 pt-5 border-t border-hairline">
                     <div
-                      class="mt-3 flex flex-wrap gap-2 font-mono text-xs font-bold uppercase">
+                      class="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase">
                       <span
                         class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]"
                         >React</span
@@ -883,15 +929,7 @@
                         >REST API</span
                       >
                     </div>
-                  </div>
-
-                  <div
-                    class="mt-8 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-hairline">
-                    <span
-                      class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
-                      5 UI Modules + Conflict Engine
-                    </span>
-                    <span class="project-detail-cue">
+                    <span class="project-detail-cue self-start">
                       <span>Overview &amp; Solution</span>
                       <span class="cue-arrow" aria-hidden="true">&#8599;</span>
                     </span>
@@ -901,34 +939,50 @@
             </article>
 
             <!-- ══════════════════════════════════════════════════════════════════
-           WOODZONE (ASYMMETRICAL EDITORIAL ENTRY)
+           WOODZONE (UNIFIED ASYMMETRICAL EDITORIAL ENTRY)
            ══════════════════════════════════════════════════════════════════ -->
             <article
               class="project-entry project-trigger w-full reveal"
               data-project-open="woodzone"
               tabindex="0"
               role="button"
-              aria-label="View Overview and Solution for Woodzone">
+              aria-label="View Overview and Solution for WoodZone">
               <div class="grid w-full lg:grid-cols-12">
                 <!-- Left Editorial Column (7 Cols) -->
                 <div
-                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-14 py-9 lg:py-14 lg:col-span-7 lg:border-r border-hairline">
-                  <div>
-                    <div class="flex items-center gap-3">
-                      <span class="badge-pill">Latest Build</span>
+                  class="project-summary-panel relative overflow-hidden flex flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-14 py-9 lg:py-14 lg:col-span-7 lg:border-r border-hairline">
+                  <div class="project-hover-bg" aria-hidden="true">
+                    <img
+                      src="images/woodzone-showcase.jpg"
+                      alt=""
+                      class="project-hover-img"
+                      loading="lazy"
+                      decoding="async" />
+                    <div class="project-hover-scrim"></div>
+                  </div>
+                  <div class="relative z-10">
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span class="badge-pill">Full-Stack Web Platform</span>
+                      <span
+                        class="font-mono text-[11px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
+                        Furniture Showcase &amp; Admin Panel
+                      </span>
                     </div>
 
                     <h3
                       class="project-title-link display-section mt-5 text-[#0b0b0c] dark:text-[#f4f3ee]"
                       style="font-size: clamp(2.2rem, 5vw, 4.5rem)">
-                      Woodzone
+                      WoodZone
                     </h3>
 
                     <p
                       class="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
-                      Modern web application crafted with clean architecture,
-                      responsive product layouts, and an intuitive user
-                      experience.
+                      A custom furniture website and online inquiry platform
+                      built for a woodworking studio in Noveleta, Cavite.
+                      Visitors can browse ready-made and custom wood pieces and
+                      request tailored sizes or designs, while the owner updates
+                      products and manages customer inquiries from an admin
+                      dashboard.
                     </p>
                   </div>
                 </div>
@@ -939,46 +993,69 @@
                   <div>
                     <div
                       class="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-                      Key Focus
+                      Key Features
                     </div>
                     <ul
                       class="mt-4 space-y-3 text-sm font-medium text-[#0b0b0c] dark:text-[#f4f3ee]">
-                      <li class="flex items-center gap-3">
+                      <li class="flex items-start gap-3">
                         <span
-                          class="font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          class="mt-0.5 font-mono text-xs font-bold text-amber-700 dark:text-[#d4a853]"
                           >&#8594;</span
                         >
                         <span
-                          >Responsive catalog &amp; clean user interface</span
+                          >Easy-to-browse furniture catalog sorted by room,
+                          wood type, and availability</span
                         >
                       </li>
-                      <li class="flex items-center gap-3">
+                      <li class="flex items-start gap-3">
                         <span
-                          class="font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          class="mt-0.5 font-mono text-xs font-bold text-amber-700 dark:text-[#d4a853]"
                           >&#8594;</span
                         >
                         <span
-                          >Structured data management &amp; smooth
-                          navigation</span
+                          >Custom quote and inquiry form supporting photo or
+                          sketch uploads for bespoke orders</span
+                        >
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <span
+                          class="mt-0.5 font-mono text-xs font-bold text-amber-700 dark:text-[#d4a853]"
+                          >&#8594;</span
+                        >
+                        <span
+                          >Owner admin dashboard for updating products, workshop
+                          builds, and customer messages</span
                         >
                       </li>
                     </ul>
                   </div>
 
                   <div
-                    class="mt-8 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-hairline">
+                    class="mt-8 flex flex-col gap-4 pt-5 border-t border-hairline">
                     <div
                       class="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase">
                       <span
-                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-3 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
-                        Web Application
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
+                        React
                       </span>
                       <span
-                        class="border border-[#0052ff] dark:border-sky-400 px-3 py-1 text-[#0052ff] dark:text-sky-400">
-                        Responsive UI
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
+                        TypeScript
+                      </span>
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
+                        Tailwind CSS
+                      </span>
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
+                        Laravel
+                      </span>
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
+                        MySQL
                       </span>
                     </div>
-                    <span class="project-detail-cue">
+                    <span class="project-detail-cue self-start">
                       <span>Overview &amp; Solution</span>
                       <span class="cue-arrow" aria-hidden="true">&#8599;</span>
                     </span>
@@ -1720,9 +1797,25 @@
                 id="detail-stack"
                 class="mt-3 flex flex-wrap gap-2 font-mono text-xs font-bold uppercase"></div>
             </div>
-            <div
-              id="detail-meta"
-              class="mt-6 pt-4 border-t border-hairline font-mono text-[11px] text-neutral-600 dark:text-neutral-400"></div>
+            <div class="mt-6 pt-4 border-t border-hairline">
+              <div
+                id="detail-meta"
+                class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400"></div>
+              <a
+                id="detail-live-link"
+                href="https://woodzone-furniture.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit WoodZone live site (opens in a new tab)"
+                class="group hidden mt-4 w-full sm:w-auto items-center justify-between gap-3 border border-[#0b0b0c] dark:border-[#f4f3ee]/35 px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38bdf8]">
+                <span>Visit Live Site</span>
+                <span
+                  aria-hidden="true"
+                  class="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  >&#8599;</span
+                >
+              </a>
+            </div>
           </div>
         </div>
 

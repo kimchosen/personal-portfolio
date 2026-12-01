@@ -148,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const detailTitle = document.getElementById("detail-title");
   const detailStack = document.getElementById("detail-stack");
   const detailMeta = document.getElementById("detail-meta");
+  const detailLiveLink = document.getElementById("detail-live-link");
   const detailOverview = document.getElementById("detail-overview");
   const detailSolution = document.getElementById("detail-solution");
   const detailHighlightsGrid = document.getElementById(
@@ -182,23 +183,23 @@ document.addEventListener("DOMContentLoaded", () => {
       switchTo: "woodzone",
       switchLabel: "Next: Woodzone",
       stack: ["React", "PHP", "MySQL", "REST API"],
-      meta: "5 UI Modules + Backend Conflict Engine",
+      meta: "Scheduling System • 5 Admin & Staff Views",
       overview:
-        "CLID is a web system built for CvSU Naic Campus that helps department chairpersons and schedule coordinators organize teaching loads and class schedules in one place. Instead of tracking instructors, subjects, sections, and rooms across separate sheets, it keeps everything clear, structured, and easy to review.",
+        "CLID is an online faculty loading and class scheduling system built for CvSU Naic Campus. It helps administrators and department chairs assign teachers, rooms, and class schedules in one organized system instead of tracking everything across separate spreadsheets.",
       solution:
-        "Instead of chairpersons manually building schedules piece by piece where double bookings or overlapping classes easily happen, CLID automatically arranges schedules and checks for time, room, instructor, and section conflicts before saving. Users can also fine-tune schedules when needed and view clear weekly grids for classes, instructors, and rooms.",
+        "Building class schedules manually often leads to overlapping time slots or double-booked rooms. CLID automatically checks times, rooms, instructors, and class sections to prevent conflicts before saving, lets coordinators adjust schedules easily, and generates printable weekly timetables.",
       highlights: [
         {
-          title: "Conflict Prevention",
-          body: "Checks time slots, rooms, instructors, and class sections automatically so double bookings are caught before saving.",
+          title: "Prevents Double Bookings",
+          body: "Checks class times, rooms, instructors, and sections automatically so scheduling overlaps are caught before saving.",
         },
         {
-          title: "Clear Weekly Grids",
-          body: "Displays easy-to-read printable weekly schedules by instructor, class section, and room usage for quick review.",
+          title: "Printable Weekly Timetables",
+          body: "Creates clear weekly schedules sorted by teacher, class section, and room usage for quick review and printing.",
         },
         {
           title: "Organized by Department",
-          body: "Keeps teaching loads, school-year records, and department access separated cleanly for chairpersons and coordinators.",
+          body: "Keeps teaching loads and school-year records separated cleanly so each department chair manages only their own schedules.",
         },
       ],
       gallery: [
@@ -230,30 +231,31 @@ document.addEventListener("DOMContentLoaded", () => {
       ],
     },
     woodzone: {
-      badge: "Latest Build",
-      category: "Web Application • Responsive UI",
-      title: "Woodzone",
+      badge: "Full-Stack Web Platform",
+      category: "Furniture Showcase & Admin Panel",
+      title: "WoodZone",
       headerTag: "Project — Overview & Solution",
       switchTo: "academic-scheduler",
       switchLabel: "Prev: CLID",
-      stack: ["Web Application", "Responsive UI"],
-      meta: "Clean Architecture & Structured Data Workflow",
+      stack: ["React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL"],
+      meta: "Public Website + Owner Admin Dashboard",
+      liveUrl: "https://woodzone-furniture.vercel.app/",
       overview:
-        "Woodzone is a web application built with clean architecture, responsive product layouts, and an intuitive user interface designed to present catalog items clearly across viewports.",
+        "WoodZone is a custom furniture website and online inquiry platform created for a handcrafted wood studio in Noveleta, Cavite. Instead of a fixed online checkout, it lets visitors browse custom and ready-made furniture by room, wood type, size, and price—or ask for a custom quote directly.",
       solution:
-        "Structured around modular UI components and organized data management so catalog views remain responsive on desktop, tablet, and mobile devices while keeping navigation direct and predictable.",
+        "Visitors can filter the catalog, view craftsmanship builds, and submit custom size or design requests along with reference photos. For the business owner, an easy-to-use admin dashboard makes it simple to update furniture listings, organize photos, and manage customer inquiries anytime.",
       highlights: [
         {
-          title: "Responsive Catalog UI",
-          body: "Delivers structured product layouts that adapt cleanly across screen sizes without cramped spacing or horizontal overflow.",
+          title: "Browsable Furniture Catalog",
+          body: "Customers can explore pieces by room, wood material, and availability alongside dimensions, care guides, and custom-quote options.",
         },
         {
-          title: "Structured Data Flow",
-          body: "Separates presentation from structured data handling so catalog items and views remain straightforward to maintain.",
+          title: "Custom Inquiries & Photo Uploads",
+          body: "Clients can send tailored furniture requests and attach up to five reference images or sketches for accurate workshop quotes.",
         },
         {
-          title: "Smooth User Navigation",
-          body: "Prioritizes clear visual hierarchy and direct navigation paths from landing views into item exploration.",
+          title: "Owner Admin Dashboard",
+          body: "A private management panel lets the owner add or edit products, update finished builds, and track customer requests in one place.",
         },
       ],
       gallery: [],
@@ -279,27 +281,11 @@ document.addEventListener("DOMContentLoaded", () => {
     detailVisualContainer.innerHTML = "";
 
     if (!data.gallery || data.gallery.length === 0) {
-      const stage = document.createElement("div");
-      stage.className = "browser-window w-full max-w-5xl mx-auto";
-      stage.innerHTML = `
-        <div class="browser-header">
-          <span class="browser-dot browser-dot-close"></span>
-          <span class="browser-dot browser-dot-min"></span>
-          <span class="browser-dot browser-dot-max"></span>
-          <div class="browser-address">woodzone / preview</div>
-        </div>
-        <div class="flex flex-col items-center justify-center h-64 sm:h-80 editorial-surface p-8 text-center">
-          <div class="font-display text-lg font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
-            Woodzone Preview Stage Ready
-          </div>
-          <p class="mt-2 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
-            Screenshots can be dropped into the <code class="font-mono font-bold text-[#0052ff] dark:text-sky-400">images/</code> folder to showcase full-size views here.
-          </p>
-        </div>
-      `;
-      detailVisualContainer.appendChild(stage);
+      detailVisualContainer.classList.add("hidden");
       return;
     }
+
+    detailVisualContainer.classList.remove("hidden");
 
     let selectedIndex = 0;
 
@@ -395,6 +381,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (detailCategory) detailCategory.textContent = data.category;
     if (detailTitle) detailTitle.textContent = data.title;
     if (detailMeta) detailMeta.textContent = data.meta;
+    if (detailLiveLink) {
+      if (data.liveUrl) {
+        detailLiveLink.href = data.liveUrl;
+        detailLiveLink.setAttribute(
+          "aria-label",
+          `Visit ${data.title} live site (opens in a new tab)`,
+        );
+        detailLiveLink.classList.remove("hidden");
+        detailLiveLink.classList.add("inline-flex");
+      } else {
+        detailLiveLink.classList.add("hidden");
+        detailLiveLink.classList.remove("inline-flex");
+      }
+    }
     if (detailOverview) detailOverview.textContent = data.overview;
     if (detailSolution) detailSolution.textContent = data.solution;
 
@@ -1022,7 +1022,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const offScreen = rect.bottom <= -24 || rect.top >= vh + 24;
 
       if (entering && !section.classList.contains("is-inview")) {
-        const dir = scrollDir === "up" || (useNextFrame && rect.top < 0) ? "up" : "down";
+        const dir =
+          scrollDir === "up" || (useNextFrame && rect.top < 0) ? "up" : "down";
         if (section.dataset.enterDir !== dir) {
           section.dataset.enterDir = dir;
         }
@@ -1051,10 +1052,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        () => scheduleRevealCheck(),
-        { threshold: [0, 0.08, 0.2] },
-      );
+      const observer = new IntersectionObserver(() => scheduleRevealCheck(), {
+        threshold: [0, 0.08, 0.2],
+      });
       observer.observe(section);
     }
 
