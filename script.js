@@ -4,7 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Global scroll lock flag shared by observer and smooth click handlers
   let isNavScrolling = false;
   let scrollTimeout = null;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   // 1. Mobile Navigation Toggle
   const toggle = document.querySelector(".nav-toggle");
@@ -20,7 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Close mobile menu when clicking outside
     document.addEventListener("click", (e) => {
-      if (nav.classList.contains("open") && !nav.contains(e.target) && !toggle.contains(e.target)) {
+      if (
+        nav.classList.contains("open") &&
+        !nav.contains(e.target) &&
+        !toggle.contains(e.target)
+      ) {
         nav.classList.remove("open");
         toggle.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
@@ -28,168 +34,90 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Section Scroll Reveal Animation
-  const revealEls = document.querySelectorAll(".reveal");
+  // 2. Editorial Section Scroll Reveal & Bidirectional (Down + Up) Staggered Animation
+  document.querySelectorAll(".reveal-stagger").forEach((group) => {
+    Array.from(group.children).forEach((child, index) => {
+      child.style.setProperty("--stagger-idx", String(index));
+    });
+  });
+
+  const revealEls = document.querySelectorAll(
+    ".reveal, .reveal-clip, .reveal-fade, .reveal-stage, .reveal-media, .reveal-stagger, .reveal-header",
+  );
   if (revealEls.length) {
-    if (!prefersReducedMotion) {
-      const revealObserver = new IntersectionObserver(
+    if ("IntersectionObserver" in window) {
+      let lastScrollY = window.scrollY;
+      let scrollDir = "down";
+      window.addEventListener(
+        "scroll",
+        () => {
+          const currY = window.scrollY;
+          if (currY !== lastScrollY) {
+            scrollDir = currY < lastScrollY ? "up" : "down";
+            lastScrollY = currY;
+          }
+        },
+        { passive: true },
+      );
+
+      // Reveal as an element enters from either scrolling down or scrolling up
+      const enterObserver = new IntersectionObserver(
         (entries) => {
+          const vh =
+            window.innerHeight || document.documentElement.clientHeight || 900;
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (!el.classList.contains("is-visible")) {
+              const dir =
+                entry.boundingClientRect.top < 0 ||
+                (scrollDir === "up" && entry.boundingClientRect.top < vh * 0.5)
+                  ? "up"
+                  : "down";
+              if (el.dataset.revealDir !== dir) {
+                el.dataset.revealDir = dir;
+                void el.offsetWidth;
+              }
+              el.classList.add("is-visible");
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+        { threshold: 0.02, rootMargin: "0px 0px -12px 0px" },
       );
-      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Reset only after the element exits the viewport cleanly so re-entry replays smoothly
+      const exitObserver = new IntersectionObserver(
+        (entries) => {
+          const vh =
+            window.innerHeight || document.documentElement.clientHeight || 900;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) return;
+            const el = entry.target;
+            const rect = entry.boundingClientRect;
+            if (rect.bottom <= -24 || rect.top >= vh + 24) {
+              el.classList.remove("is-visible");
+              el.dataset.revealDir = rect.bottom <= -24 ? "up" : "down";
+            }
+          });
+        },
+        { threshold: 0, rootMargin: "24px 0px 24px 0px" },
+      );
+
+      revealEls.forEach((el) => {
+        el.dataset.revealDir = "down";
+        enterObserver.observe(el);
+        exitObserver.observe(el);
+      });
     } else {
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
   }
 
-  // 3. Interactive Project Showcase & Full-Screen Lightbox
-  const schedulerModules = [
-    {
-      badge: "MODULE 01",
-      title: "Chairperson Dashboard",
-      url: "localhost:5173/admin/dashboard",
-      img: "images/media__1781340880330.png",
-      desc: "Central administrative hub displaying real-time timetable health, active faculty counts, and automated conflict alerts.",
-      pills: ["REST API Aggregation", "Real-Time Conflict Scan", "Dynamic Status Counters"],
-      isLogic: false,
-    },
-    {
-      badge: "MODULE 02",
-      title: "Instructor Profile Registry",
-      url: "localhost:5173/admin/instructors",
-      img: "images/media__1781340880185.png",
-      desc: "Faculty workload manager tracking academic credentials, unit limits, and weekly teaching availability constraints.",
-      pills: ["Unit Load Validation", "Transactional MySQL Sync", "Instant Department Filter"],
-      isLogic: false,
-    },
-    {
-      badge: "MODULE 03",
-      title: "Faculty Grid Timetable",
-      url: "localhost:5173/admin/instructor-schedule",
-      img: "images/media__1781340880083.png",
-      desc: "Dynamic 2D scheduling matrix visualizing weekly class allocations per instructor and flagging overlapping slots.",
-      pills: ["Single-Payload Fetch", "Back-to-Back Clash Audit", "Color-Coded Subject Blocks"],
-      isLogic: false,
-    },
-    {
-      badge: "MODULE 04",
-      title: "Student Section Schedules",
-      url: "localhost:5173/admin/class-schedules",
-      img: "images/media__1781340880220.png",
-      desc: "Cohort-level timetable viewer ensuring zero collisions between lecture and laboratory sessions for student blocks.",
-      pills: ["Cohort Track Mapping", "Contact-Hour Verification", "Print-Ready Export"],
-      isLogic: false,
-    },
-    {
-      badge: "MODULE 05",
-      title: "Facility & Room Console",
-      url: "localhost:5173/admin/rooms",
-      img: "images/media__1781340880285.png",
-      desc: "Classroom allocation console monitoring lecture hall and computer lab capacities, occupancy rates, and idle hours.",
-      pills: ["Seat Capacity Tracking", "Room Double-Book Prevention", "Facility Utilization Audit"],
-      isLogic: false,
-    },
-    {
-      badge: "ARCHITECTURE",
-      title: "Conflict Detection Engine",
-      url: "backend/api/validate_schedule.php",
-      img: "",
-      desc: "Server-side validation pipeline that audits room, instructor, and student section intervals before saving to MySQL.",
-      pills: ["PDO Prepared Statements", "Interval Overlap Math", "ACID Transactions"],
-      isLogic: true,
-    },
-  ];
-
-  let currentModuleIndex = 0;
-  const tabBtns = document.querySelectorAll("#scheduler-tabs .project-tab-btn");
-  const showcaseUrl = document.getElementById("showcase-url");
-  const showcaseImg = document.getElementById("showcase-img");
-  const showcaseImagePanel = document.getElementById("showcase-image-panel");
-  const showcaseLogicPanel = document.getElementById("showcase-logic-panel");
-  const showcaseBadge = document.getElementById("showcase-step-badge");
-  const showcaseTitle = document.getElementById("showcase-title");
-  const showcaseDesc = document.getElementById("showcase-desc");
-  const showcasePills = document.getElementById("showcase-pills");
-  const prevBtn = document.getElementById("showcase-prev");
-  const nextBtn = document.getElementById("showcase-next");
-  const zoomBtn = document.getElementById("showcase-zoom-btn");
-
-  function renderShowcaseModule(index) {
-    if (index < 0) index = schedulerModules.length - 1;
-    if (index >= schedulerModules.length) index = 0;
-    currentModuleIndex = index;
-
-    const mod = schedulerModules[index];
-
-    // Update active state on tab buttons
-    tabBtns.forEach((btn, i) => {
-      btn.classList.toggle("active", i === index);
-    });
-
-    if (showcaseUrl) showcaseUrl.textContent = mod.url;
-    if (showcaseBadge) showcaseBadge.textContent = mod.badge;
-    if (showcaseTitle) showcaseTitle.textContent = mod.title;
-    if (showcaseDesc) showcaseDesc.textContent = mod.desc;
-
-    // Toggle between screenshot view and architecture logic view
-    if (mod.isLogic) {
-      showcaseImagePanel?.classList.add("hidden");
-      showcaseLogicPanel?.classList.remove("hidden");
-      zoomBtn?.classList.add("hidden");
-    } else {
-      showcaseLogicPanel?.classList.add("hidden");
-      showcaseImagePanel?.classList.remove("hidden");
-      zoomBtn?.classList.remove("hidden");
-      if (showcaseImg) {
-        showcaseImg.src = mod.img;
-        showcaseImg.alt = mod.title;
-      }
-    }
-
-    // Render engineering highlight pills
-    if (showcasePills) {
-      const pillsHtml = mod.pills
-        .map(
-          (p) =>
-            `<span class="rounded-full bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 px-2.5 py-0.5 font-semibold text-slate-800 dark:text-slate-200">${p}</span>`
-        )
-        .join("");
-      showcasePills.innerHTML = `<span class="font-bold text-slate-700 dark:text-slate-400 mr-1">Engineering Highlights:</span>${pillsHtml}`;
-    }
-  }
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = parseInt(btn.getAttribute("data-index") || "0", 10);
-      renderShowcaseModule(idx);
-    });
-  });
-
-  prevBtn?.addEventListener("click", () => renderShowcaseModule(currentModuleIndex - 1));
-  nextBtn?.addEventListener("click", () => renderShowcaseModule(currentModuleIndex + 1));
-
-  // Full-Screen Lightbox Modal Logic
+  // 3. Full-Screen Lightbox Modal Logic (used inside Project Detail View)
   const lightbox = document.getElementById("image-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
-
-  function openLightbox() {
-    const mod = schedulerModules[currentModuleIndex];
-    if (!lightbox || !lightboxImg || mod.isLogic) return;
-    lightboxImg.src = mod.img;
-    lightboxImg.alt = mod.title;
-    if (lightboxCaption) lightboxCaption.textContent = `${mod.title} — ${mod.url}`;
-    lightbox.classList.remove("hidden");
-    lightbox.classList.add("flex");
-  }
 
   function closeLightbox() {
     if (!lightbox) return;
@@ -197,14 +125,392 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.classList.remove("flex");
   }
 
-  showcaseImagePanel?.addEventListener("click", openLightbox);
-  zoomBtn?.addEventListener("click", openLightbox);
-  lightboxClose?.addEventListener("click", closeLightbox);
-  lightbox?.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
+  lightboxClose?.addEventListener("click", () => {
+    closeLightbox();
+    syncBodyScrollLock();
   });
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+      syncBodyScrollLock();
+    }
+  });
+
+  // 3B. Project Detail View (Overview & Solution)
+  const detailView = document.getElementById("project-detail-view");
+  const detailBackBtn = document.getElementById("detail-back-btn");
+  const detailBackBottomBtn = document.getElementById("detail-back-bottom-btn");
+  const detailSwitchBtn = document.getElementById("detail-switch-btn");
+  const detailSwitchLabel = document.getElementById("detail-switch-label");
+  const detailHeaderTag = document.getElementById("detail-header-tag");
+  const detailBadge = document.getElementById("detail-badge");
+  const detailCategory = document.getElementById("detail-category");
+  const detailTitle = document.getElementById("detail-title");
+  const detailStack = document.getElementById("detail-stack");
+  const detailMeta = document.getElementById("detail-meta");
+  const detailOverview = document.getElementById("detail-overview");
+  const detailSolution = document.getElementById("detail-solution");
+  const detailHighlightsGrid = document.getElementById(
+    "detail-highlights-grid",
+  );
+  const detailVisualContainer = document.getElementById(
+    "detail-visual-container",
+  );
+  const detailContactCta = document.getElementById("detail-contact-cta");
+
+  let activeDetailProjectId = null;
+  let lastDetailTrigger = null;
+
+  function isDetailOpen() {
+    return Boolean(detailView && !detailView.classList.contains("hidden"));
+  }
+
+  function syncBodyScrollLock() {
+    const lightboxOpen = Boolean(
+      lightbox && !lightbox.classList.contains("hidden"),
+    );
+    document.body.style.overflow =
+      lightboxOpen || isDetailOpen() ? "hidden" : "";
+  }
+
+  const projectDetails = {
+    "academic-scheduler": {
+      badge: "Thesis Project",
+      category: "Full-Stack Web Application",
+      title: "CLID",
+      headerTag: "Project — Overview & Solution",
+      switchTo: "woodzone",
+      switchLabel: "Next: Woodzone",
+      stack: ["React", "PHP", "MySQL", "REST API"],
+      meta: "5 UI Modules + Backend Conflict Engine",
+      overview:
+        "CLID is a web system built for CvSU Naic Campus that helps department chairpersons and schedule coordinators organize teaching loads and class schedules in one place. Instead of tracking instructors, subjects, sections, and rooms across separate sheets, it keeps everything clear, structured, and easy to review.",
+      solution:
+        "Instead of chairpersons manually building schedules piece by piece where double bookings or overlapping classes easily happen, CLID automatically arranges schedules and checks for time, room, instructor, and section conflicts before saving. Users can also fine-tune schedules when needed and view clear weekly grids for classes, instructors, and rooms.",
+      highlights: [
+        {
+          title: "Conflict Prevention",
+          body: "Checks time slots, rooms, instructors, and class sections automatically so double bookings are caught before saving.",
+        },
+        {
+          title: "Clear Weekly Grids",
+          body: "Displays easy-to-read printable weekly schedules by instructor, class section, and room usage for quick review.",
+        },
+        {
+          title: "Organized by Department",
+          body: "Keeps teaching loads, school-year records, and department access separated cleanly for chairpersons and coordinators.",
+        },
+      ],
+      gallery: [
+        {
+          src: "images/media__1781340880330.png",
+          label: "Dashboard",
+          route: "admin/dashboard",
+        },
+        {
+          src: "images/media__1781340880185.png",
+          label: "Instructors",
+          route: "admin/instructors",
+        },
+        {
+          src: "images/media__1781340880083.png",
+          label: "Faculty Grid",
+          route: "admin/faculty-grid",
+        },
+        {
+          src: "images/media__1781340880220.png",
+          label: "Class Blocks",
+          route: "admin/class-schedules",
+        },
+        {
+          src: "images/media__1781340880285.png",
+          label: "Room Console",
+          route: "admin/rooms",
+        },
+      ],
+    },
+    woodzone: {
+      badge: "Latest Build",
+      category: "Web Application • Responsive UI",
+      title: "Woodzone",
+      headerTag: "Project — Overview & Solution",
+      switchTo: "academic-scheduler",
+      switchLabel: "Prev: CLID",
+      stack: ["Web Application", "Responsive UI"],
+      meta: "Clean Architecture & Structured Data Workflow",
+      overview:
+        "Woodzone is a web application built with clean architecture, responsive product layouts, and an intuitive user interface designed to present catalog items clearly across viewports.",
+      solution:
+        "Structured around modular UI components and organized data management so catalog views remain responsive on desktop, tablet, and mobile devices while keeping navigation direct and predictable.",
+      highlights: [
+        {
+          title: "Responsive Catalog UI",
+          body: "Delivers structured product layouts that adapt cleanly across screen sizes without cramped spacing or horizontal overflow.",
+        },
+        {
+          title: "Structured Data Flow",
+          body: "Separates presentation from structured data handling so catalog items and views remain straightforward to maintain.",
+        },
+        {
+          title: "Smooth User Navigation",
+          body: "Prioritizes clear visual hierarchy and direct navigation paths from landing views into item exploration.",
+        },
+      ],
+      gallery: [],
+    },
+  };
+
+  function openImageInLightbox(src, altText) {
+    if (!lightbox || !src) return;
+    if (lightboxImg) {
+      lightboxImg.src = src;
+      lightboxImg.alt = altText || "Project Preview";
+    }
+    if (lightboxCaption) {
+      lightboxCaption.textContent = altText || "Project Preview";
+    }
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    syncBodyScrollLock();
+  }
+
+  function renderDetailVisual(data) {
+    if (!detailVisualContainer) return;
+    detailVisualContainer.innerHTML = "";
+
+    if (!data.gallery || data.gallery.length === 0) {
+      const stage = document.createElement("div");
+      stage.className = "browser-window w-full max-w-5xl mx-auto";
+      stage.innerHTML = `
+        <div class="browser-header">
+          <span class="browser-dot browser-dot-close"></span>
+          <span class="browser-dot browser-dot-min"></span>
+          <span class="browser-dot browser-dot-max"></span>
+          <div class="browser-address">woodzone / preview</div>
+        </div>
+        <div class="flex flex-col items-center justify-center h-64 sm:h-80 editorial-surface p-8 text-center">
+          <div class="font-display text-lg font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+            Woodzone Preview Stage Ready
+          </div>
+          <p class="mt-2 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
+            Screenshots can be dropped into the <code class="font-mono font-bold text-[#0052ff] dark:text-sky-400">images/</code> folder to showcase full-size views here.
+          </p>
+        </div>
+      `;
+      detailVisualContainer.appendChild(stage);
+      return;
+    }
+
+    let selectedIndex = 0;
+
+    const headerBar = document.createElement("div");
+    headerBar.className =
+      "flex flex-wrap items-center justify-between gap-3 mb-5";
+    headerBar.innerHTML = `
+      <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+        System Screens (${data.gallery.length} Views)
+      </div>
+      <button type="button"
+        class="detail-expand-img-btn inline-flex items-center gap-1.5 border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0b0b0c] dark:text-[#f4f3ee] hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b] transition-colors cursor-pointer">
+        Expand Image &#8599;
+      </button>
+    `;
+
+    const frameWrap = document.createElement("div");
+    frameWrap.className = "browser-window w-full";
+    frameWrap.innerHTML = `
+      <div class="browser-header">
+        <span class="browser-dot browser-dot-close"></span>
+        <span class="browser-dot browser-dot-min"></span>
+        <span class="browser-dot browser-dot-max"></span>
+        <div class="detail-browser-route browser-address"></div>
+      </div>
+      <div class="relative overflow-hidden bg-white dark:bg-[#0d0d10]">
+        <img src="" alt="" class="detail-main-image w-full max-h-[28rem] object-cover object-top cursor-zoom-in" />
+      </div>
+    `;
+
+    const imgEl = frameWrap.querySelector(".detail-main-image");
+    const routeEl = frameWrap.querySelector(".detail-browser-route");
+    const expandBtn = headerBar.querySelector(".detail-expand-img-btn");
+
+    const strip = document.createElement("div");
+    strip.className = "grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4";
+
+    const updateActiveScreen = (idx) => {
+      selectedIndex = idx;
+      const current = data.gallery[selectedIndex];
+      if (imgEl) {
+        imgEl.src = current.src;
+        imgEl.alt = `${data.title} — ${current.label}`;
+      }
+      if (routeEl) {
+        routeEl.textContent = current.route;
+      }
+      strip.querySelectorAll("button").forEach((btn, i) => {
+        btn.classList.toggle("active", i === selectedIndex);
+      });
+    };
+
+    data.gallery.forEach((item, idx) => {
+      const thumbBtn = document.createElement("button");
+      thumbBtn.type = "button";
+      thumbBtn.className =
+        "filmstrip-thumb text-left cursor-pointer" +
+        (idx === 0 ? " active" : "");
+      thumbBtn.innerHTML = `
+        <img src="${item.src}" alt="${item.label}" class="h-16 sm:h-20 w-full object-cover object-top" />
+        <div class="border-t border-hairline px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase truncate">${item.label}</div>
+      `;
+      thumbBtn.addEventListener("click", () => updateActiveScreen(idx));
+      strip.appendChild(thumbBtn);
+    });
+
+    detailVisualContainer.appendChild(headerBar);
+    detailVisualContainer.appendChild(frameWrap);
+    detailVisualContainer.appendChild(strip);
+
+    updateActiveScreen(0);
+
+    imgEl?.addEventListener("click", () => {
+      const current = data.gallery[selectedIndex];
+      openImageInLightbox(current.src, `${data.title} — ${current.label}`);
+    });
+    expandBtn?.addEventListener("click", () => {
+      const current = data.gallery[selectedIndex];
+      openImageInLightbox(current.src, `${data.title} — ${current.label}`);
+    });
+  }
+
+  function openProjectDetail(projectId, triggerEl) {
+    const data = projectDetails[projectId];
+    if (!detailView || !data) return;
+
+    activeDetailProjectId = projectId;
+    if (triggerEl) lastDetailTrigger = triggerEl;
+
+    if (detailHeaderTag) detailHeaderTag.textContent = data.headerTag;
+    if (detailSwitchLabel) detailSwitchLabel.textContent = data.switchLabel;
+    if (detailBadge) detailBadge.textContent = data.badge;
+    if (detailCategory) detailCategory.textContent = data.category;
+    if (detailTitle) detailTitle.textContent = data.title;
+    if (detailMeta) detailMeta.textContent = data.meta;
+    if (detailOverview) detailOverview.textContent = data.overview;
+    if (detailSolution) detailSolution.textContent = data.solution;
+
+    if (detailStack) {
+      detailStack.innerHTML = "";
+      data.stack.forEach((tag) => {
+        const span = document.createElement("span");
+        span.className =
+          "border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]";
+        span.textContent = tag;
+        detailStack.appendChild(span);
+      });
+    }
+
+    if (detailHighlightsGrid) {
+      detailHighlightsGrid.innerHTML = "";
+      data.highlights.forEach((item) => {
+        const cell = document.createElement("div");
+        cell.className = "px-4 sm:px-6 lg:px-10 py-7 lg:py-9";
+        cell.innerHTML = `
+          <h4 class="font-display text-base font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]"></h4>
+          <p class="mt-2.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"></p>
+        `;
+        cell.querySelector("h4").textContent = item.title;
+        cell.querySelector("p").textContent = item.body;
+        detailHighlightsGrid.appendChild(cell);
+      });
+    }
+
+    renderDetailVisual(data);
+
+    detailView.scrollTop = 0;
+    detailView.classList.remove("hidden");
+    syncBodyScrollLock();
+
+    if (!prefersReducedMotion) {
+      void detailView.offsetWidth;
+    }
+    detailView.classList.add("is-open");
+    detailBackBtn?.focus();
+  }
+
+  function closeProjectDetail(restoreFocus = true) {
+    if (!detailView || detailView.classList.contains("hidden")) return;
+    detailView.classList.remove("is-open");
+
+    const finishClose = () => {
+      detailView.classList.add("hidden");
+      syncBodyScrollLock();
+      if (
+        restoreFocus &&
+        lastDetailTrigger &&
+        typeof lastDetailTrigger.focus === "function"
+      ) {
+        lastDetailTrigger.focus();
+      }
+      activeDetailProjectId = null;
+    };
+
+    if (prefersReducedMotion) {
+      finishClose();
+    } else {
+      window.setTimeout(() => {
+        if (!detailView.classList.contains("is-open")) {
+          finishClose();
+        }
+      }, 280);
+    }
+  }
+
+  document.querySelectorAll("[data-project-open]").forEach((trigger) => {
+    const projectId = trigger.getAttribute("data-project-open");
+    trigger.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      openProjectDetail(projectId, trigger);
+    });
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openProjectDetail(projectId, trigger);
+      }
+    });
+  });
+
+  detailBackBtn?.addEventListener("click", () => closeProjectDetail(true));
+  detailBackBottomBtn?.addEventListener("click", () =>
+    closeProjectDetail(true),
+  );
+
+  detailSwitchBtn?.addEventListener("click", () => {
+    const current = projectDetails[activeDetailProjectId];
+    if (current?.switchTo) {
+      openProjectDetail(current.switchTo);
+    }
+  });
+
+  detailContactCta?.addEventListener("click", () => {
+    closeProjectDetail(false);
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
+    if (e.key !== "Escape") return;
+    if (lightbox && !lightbox.classList.contains("hidden")) {
+      closeLightbox();
+      syncBodyScrollLock();
+      return;
+    }
+    if (isDetailOpen()) {
+      closeProjectDetail(true);
+    }
   });
 
   // 4. Sliding Pill Indicator & Active Link Highlighting (Desktop)
@@ -242,7 +548,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (navUl && navLinks.length) {
     pill = document.createElement("div");
-    pill.className = "nav-indicator-pill absolute rounded-full pointer-events-none opacity-0 z-0 hidden lg:block";
+    pill.className =
+      "nav-indicator-pill absolute pointer-events-none opacity-0 z-0 hidden lg:block";
     navUl.appendChild(pill);
 
     navLinks.forEach((link) => {
@@ -273,14 +580,16 @@ document.addEventListener("DOMContentLoaded", () => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               const id = entry.target.getAttribute("id");
-              const matchingLink = document.querySelector(`.site-nav a[href="#${id}"]`);
+              const matchingLink = document.querySelector(
+                `.site-nav a[href="#${id}"]`,
+              );
               if (matchingLink) {
                 setActiveLink(matchingLink);
               }
             }
           });
         },
-        { rootMargin: "-20% 0px -50% 0px" }
+        { rootMargin: "-20% 0px -50% 0px" },
       );
       sections.forEach((section) => activeNavObserver.observe(section));
     }
@@ -298,7 +607,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Initial active link setup
     const currentHash = window.location.hash;
-    const initialLink = document.querySelector(`.site-nav a[href="${currentHash}"]`) || navLinks[0];
+    const initialLink =
+      document.querySelector(`.site-nav a[href="${currentHash}"]`) ||
+      navLinks[0];
     if (initialLink) {
       setTimeout(() => {
         setActiveLink(initialLink);
@@ -320,9 +631,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const headerHeight = header ? header.offsetHeight : 64;
 
         // Going all the way to top for #home, or landing with offset below header
-        const targetTop = targetId === "home"
-          ? 0
-          : Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12);
+        const targetTop =
+          targetId === "home"
+            ? 0
+            : Math.max(
+                0,
+                target.getBoundingClientRect().top +
+                  window.pageYOffset -
+                  headerHeight -
+                  12,
+              );
 
         // Lock observer temporarily so indicator smoothly targets destination without flicker
         isNavScrolling = true;
@@ -338,7 +656,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Highlight matching nav link and glide indicator pill
-        const matchingNavLink = document.querySelector(`.site-nav a[href="#${targetId}"]`);
+        const matchingNavLink = document.querySelector(
+          `.site-nav a[href="#${targetId}"]`,
+        );
         if (matchingNavLink) {
           setActiveLink(matchingNavLink);
         }
@@ -367,32 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7. Copy Email to Clipboard Feature
-  const copyEmailBtn = document.getElementById("copy-email-btn");
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", () => {
-      const emailText = "kimarvinchosen@gmail.com";
-      const feedback = document.getElementById("copy-feedback");
-
-      navigator.clipboard.writeText(emailText).then(() => {
-        if (feedback) {
-          feedback.textContent = "Copied to clipboard!";
-          feedback.classList.remove("text-slate-700", "dark:text-slate-400");
-          feedback.classList.add("text-sky-700", "dark:text-sky-400", "font-bold");
-
-          setTimeout(() => {
-            feedback.textContent = "Click to copy";
-            feedback.classList.remove("text-sky-700", "dark:text-sky-400", "font-bold");
-            feedback.classList.add("text-slate-700", "dark:text-slate-400");
-          }, 2500);
-        }
-      }).catch((err) => {
-        console.error("Could not copy text: ", err);
-      });
-    });
-  }
-
-  // 8. Contact Form Submission (Web3Forms + Mailto Fallback)
+  // 7. Contact Form Submission (Web3Forms + Mailto Fallback)
   const form = document.getElementById("contact-form");
   if (form) {
     form.addEventListener("submit", async (e) => {
@@ -400,7 +695,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const status = form.querySelector(".form-status");
       if (status) {
         status.textContent = "Sending message...";
-        status.className = "form-status mt-3 text-xs font-semibold text-sky-700 dark:text-sky-400";
+        status.className =
+          "form-status mt-3 text-xs font-semibold text-sky-700 dark:text-sky-400";
       }
 
       const formData = new FormData(form);
@@ -421,7 +717,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (status) {
           status.textContent = "Opening your email app to send message...";
-          status.className = "form-status mt-3 text-xs font-semibold text-sky-700 dark:text-sky-400";
+          status.className =
+            "form-status mt-3 text-xs font-semibold text-sky-700 dark:text-sky-400";
         }
         form.reset();
         return;
@@ -443,8 +740,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (response.status === 200 && result.success) {
           if (status) {
-            status.textContent = "Thank you! Your message has been sent successfully.";
-            status.className = "form-status mt-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400";
+            status.textContent =
+              "Thank you! Your message has been sent successfully.";
+            status.className =
+              "form-status mt-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400";
           }
           form.reset();
         } else {
@@ -454,7 +753,8 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Form error:", error);
         if (status) {
           status.textContent = "Redirecting to your email client...";
-          status.className = "form-status mt-3 text-xs font-semibold text-amber-700 dark:text-amber-400";
+          status.className =
+            "form-status mt-3 text-xs font-semibold text-amber-700 dark:text-amber-400";
         }
         setTimeout(() => {
           const recipient = "kimarvinchosen@gmail.com";
@@ -465,4 +765,303 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  // 8. Dual-Row Horizontal Tech Stack Marquee (Top: L->R, Bottom: R->L) & Wavy Motion
+  function initTechStackMarquee() {
+    const marquee = document.querySelector(".skills-marquee");
+    if (!marquee) return;
+
+    const nodes = Array.from(marquee.querySelectorAll(".serpentine-node"));
+    const count = nodes.length;
+    if (!count) return;
+
+    const topCount = Math.ceil(count / 2);
+    const topNodes = nodes.slice(0, topCount);
+    const bottomNodes = nodes.slice(topCount);
+
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    let metrics = null;
+    let travelOffset = 0;
+    let waveTime = 0;
+    let rafId = null;
+    let lastTs = null;
+    let isInView = false;
+
+    function isMarqueeNearViewport() {
+      const rect = marquee.getBoundingClientRect();
+      const vh =
+        window.innerHeight || document.documentElement.clientHeight || 900;
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.bottom >= -350 &&
+        rect.top <= vh + 350
+      );
+    }
+
+    function computeMetrics() {
+      const width = marquee.clientWidth;
+      const height = marquee.clientHeight;
+      if (width <= 0 || height <= 0) return null;
+
+      const isReduced = reducedMotionQuery.matches;
+      const sampleIcon = nodes[0]?.querySelector(".marquee-icon");
+      const iconHeight = sampleIcon
+        ? sampleIcon.getBoundingClientRect().height || 64
+        : 64;
+      const maxIconWidth = nodes.reduce((maxW, node) => {
+        const w = node.getBoundingClientRect().width;
+        return w > maxW ? w : maxW;
+      }, iconHeight * 1.5);
+
+      const hoverScale = 1.14;
+      const baseWaveAmp = Math.min(13, Math.max(8, iconHeight * 0.19));
+      const waveAmp = isReduced ? baseWaveAmp * 0.42 : baseWaveAmp;
+      const verticalMargin = Math.ceil(
+        (iconHeight * hoverScale) / 2 + baseWaveAmp + 10,
+      );
+      const rowOffset = Math.min(72, Math.max(38, height / 2 - verticalMargin));
+      const midY = height / 2;
+      const topY = midY - rowOffset;
+      const bottomY = midY + rowOffset;
+
+      const wrapPad = Math.ceil((maxIconWidth * hoverScale) / 2 + 24);
+      const minRowSpan = topCount * (iconHeight * 1.9);
+      const rowSpan = Math.max(width + wrapPad * 2, minRowSpan);
+      const speed = isReduced ? 46 : 88;
+
+      return {
+        topY,
+        bottomY,
+        wrapPad,
+        rowSpan,
+        waveAmp,
+        wavePeriod: isReduced ? 4.2 : 2.9,
+        speed,
+      };
+    }
+
+    function renderFrame() {
+      if (!metrics) {
+        metrics = computeMetrics();
+        if (!metrics) return;
+      }
+
+      const twoPi = Math.PI * 2;
+      const baseWave = (waveTime * twoPi) / metrics.wavePeriod;
+      const waveCycles = 2;
+      const { topY, bottomY, wrapPad, rowSpan, waveAmp } = metrics;
+
+      for (let i = 0; i < topNodes.length; i += 1) {
+        const rawPos =
+          (travelOffset + (i / topNodes.length) * rowSpan) % rowSpan;
+        const x = -wrapPad + rawPos;
+        const wavePhase = baseWave - (i / topNodes.length) * twoPi * waveCycles;
+        const y = topY + waveAmp * Math.sin(wavePhase);
+        topNodes[i].style.transform =
+          `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%)`;
+      }
+
+      for (let i = 0; i < bottomNodes.length; i += 1) {
+        const rawPos =
+          (travelOffset + (i / bottomNodes.length) * rowSpan) % rowSpan;
+        const x = rowSpan - wrapPad - rawPos;
+        const wavePhase =
+          baseWave +
+          (i / bottomNodes.length) * twoPi * waveCycles +
+          Math.PI * 0.5;
+        const y = bottomY + waveAmp * Math.sin(wavePhase);
+        bottomNodes[i].style.transform =
+          `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%)`;
+      }
+    }
+
+    function tick(ts) {
+      if ((!isInView && !isMarqueeNearViewport()) || document.hidden) {
+        rafId = null;
+        lastTs = null;
+        return;
+      }
+
+      if (lastTs !== null) {
+        const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+        if (!metrics) metrics = computeMetrics();
+        if (metrics) {
+          travelOffset = (travelOffset + metrics.speed * dt) % metrics.rowSpan;
+          waveTime += dt;
+        }
+      }
+      lastTs = ts;
+      renderFrame();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function syncPlayback() {
+      const shouldRun =
+        (isInView || isMarqueeNearViewport()) && !document.hidden;
+      if (shouldRun) {
+        metrics = computeMetrics();
+        renderFrame();
+        if (rafId === null) {
+          lastTs = null;
+          rafId = requestAnimationFrame(tick);
+        }
+      } else if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        lastTs = null;
+      }
+    }
+
+    function refreshMetrics() {
+      const prevSpan = metrics?.rowSpan || 0;
+      metrics = computeMetrics();
+      if (metrics && prevSpan > 0) {
+        travelOffset = (travelOffset / prevSpan) * metrics.rowSpan;
+      }
+      renderFrame();
+      syncPlayback();
+    }
+
+    if ("IntersectionObserver" in window) {
+      const marqueeObserver = new IntersectionObserver(
+        (entries) => {
+          isInView = entries.some((entry) => entry.isIntersecting);
+          syncPlayback();
+        },
+        { rootMargin: "350px 0px" },
+      );
+      marqueeObserver.observe(marquee);
+    } else {
+      isInView = true;
+    }
+
+    if ("ResizeObserver" in window) {
+      const resizeObserver = new ResizeObserver(() => {
+        refreshMetrics();
+      });
+      resizeObserver.observe(marquee);
+    } else {
+      window.addEventListener("resize", refreshMetrics, { passive: true });
+    }
+
+    document.addEventListener("visibilitychange", syncPlayback);
+    reducedMotionQuery.addEventListener?.("change", refreshMetrics);
+    window.addEventListener("load", refreshMetrics, { once: true });
+
+    refreshMetrics();
+  }
+
+  initTechStackMarquee();
+
+  // 9. Offerings Showcase (Bidirectional Entrance + Expanding Columns + Touch Support)
+  function initOfferingsShowcase() {
+    const section = document.getElementById("offerings");
+    if (!section) return;
+
+    const grid = section.querySelector(".offerings-grid");
+    const cols = Array.from(section.querySelectorAll(".offering-col"));
+    if (!grid || !cols.length) return;
+
+    const canHover = window.matchMedia("(hover: hover)");
+
+    function setExpanded(activeCol) {
+      grid.classList.toggle("has-active", Boolean(activeCol));
+      cols.forEach((col) => {
+        col.classList.toggle("is-expanded", col === activeCol);
+      });
+    }
+
+    cols.forEach((col) => {
+      col.addEventListener("mouseenter", () => {
+        if (canHover.matches && window.innerWidth >= 1024) {
+          setExpanded(col);
+        }
+      });
+
+      col.addEventListener("focusin", () => {
+        if (window.innerWidth >= 1024) {
+          setExpanded(col);
+        }
+      });
+
+      col.addEventListener("click", (e) => {
+        // On desktop-width touch screens without hover, first tap expands so details can be read
+        if (
+          !canHover.matches &&
+          window.innerWidth >= 1024 &&
+          !col.classList.contains("is-expanded")
+        ) {
+          e.preventDefault();
+          setExpanded(col);
+        }
+      });
+    });
+
+    grid.addEventListener("mouseleave", () => setExpanded(null));
+    grid.addEventListener("focusout", (e) => {
+      if (!grid.contains(e.relatedTarget)) {
+        setExpanded(null);
+      }
+    });
+
+    let lastY = window.scrollY;
+    let scrollDir = "down";
+    let checkRafId = null;
+
+    section.classList.add("has-motion");
+
+    function updateOfferingsReveal(useNextFrame = false) {
+      checkRafId = null;
+      const vh =
+        window.innerHeight || document.documentElement.clientHeight || 900;
+      const rect = section.getBoundingClientRect();
+      const entering = rect.top < vh * 0.9 && rect.bottom > vh * 0.1;
+      const offScreen = rect.bottom <= -24 || rect.top >= vh + 24;
+
+      if (entering && !section.classList.contains("is-inview")) {
+        const dir = scrollDir === "up" || (useNextFrame && rect.top < 0) ? "up" : "down";
+        if (section.dataset.enterDir !== dir) {
+          section.dataset.enterDir = dir;
+        }
+        void section.offsetWidth;
+        if (useNextFrame) {
+          requestAnimationFrame(() => section.classList.add("is-inview"));
+        } else {
+          section.classList.add("is-inview");
+        }
+      } else if (offScreen && section.classList.contains("is-inview")) {
+        setExpanded(null);
+        section.classList.remove("is-inview");
+        section.dataset.enterDir = rect.bottom <= -24 ? "up" : "down";
+      }
+    }
+
+    function scheduleRevealCheck() {
+      const currY = window.scrollY;
+      if (currY !== lastY) {
+        scrollDir = currY < lastY ? "up" : "down";
+        lastY = currY;
+      }
+      if (checkRafId === null) {
+        checkRafId = requestAnimationFrame(() => updateOfferingsReveal(false));
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        () => scheduleRevealCheck(),
+        { threshold: [0, 0.08, 0.2] },
+      );
+      observer.observe(section);
+    }
+
+    window.addEventListener("scroll", scheduleRevealCheck, { passive: true });
+    window.addEventListener("resize", scheduleRevealCheck, { passive: true });
+    updateOfferingsReveal(true);
+  }
+
+  initOfferingsShowcase();
 });

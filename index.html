@@ -1,1125 +1,1837 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kim Arvin Pinili &mdash; Full-Stack Web Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Kim Arvin Pinili, an aspiring full-stack web developer and graduating Computer Science student." />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kim Arvin Pinili &mdash; Full-Stack Web Developer Portfolio</title>
-  <meta name="description"
-    content="Personal portfolio of Kim Arvin Pinili, an aspiring full-stack web developer and graduating Computer Science student." />
+    <!-- Theme init script to prevent flash of wrong theme (night mode default) -->
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          if (savedTheme === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
 
-  <!-- Theme init script to prevent flash of wrong theme -->
-  <script>
-    (function () {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    })();
-  </script>
+    <!-- Fonts: Space Grotesk (Oversized Display), Instrument Serif (Editorial Italic), Inter (Body), JetBrains Mono (Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet" />
 
-  <!-- Fonts: Inter (Elegant, Simple, Clean) & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
-
-  <!-- Tailwind CDN & Config -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ["'Inter'", "system-ui", "-apple-system", "sans-serif"],
-            mono: ["'JetBrains Mono'", "monospace"],
-          },
-          colors: {
-            brand: {
-              50: "#f0f9ff",
-              100: "#e0f2fe",
-              200: "#bae6fd",
-              300: "#7dd3fc",
-              400: "#38bdf8",
-              500: "#0ea5e9",
-              600: "#0284c7",
-              700: "#0369a1",
-              800: "#075985",
+    <!-- Tailwind CDN & Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["'Space Grotesk'", "system-ui", "sans-serif"],
+              serif: ["'Instrument Serif'", "Georgia", "serif"],
+              sans: ["'Inter'", "system-ui", "-apple-system", "sans-serif"],
+              mono: ["'JetBrains Mono'", "monospace"],
+            },
+            colors: {
+              paper: "#f4f3ee",
+              ink: "#0b0b0c",
+              obsidian: "#0a0a0b",
+              cobalt: "#0052ff",
             },
           },
         },
-      },
-    };
-  </script>
+      };
+    </script>
 
-  <!-- Custom Stylesheets -->
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="sections.css" />
-</head>
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sections.css" />
+  </head>
 
-<body
-  class="min-h-screen bg-[#f8fafc] dark:bg-[#090d16] font-sans text-slate-900 dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white transition-colors duration-200">
+  <body
+    class="min-h-screen bg-[#f4f3ee] dark:bg-[#0a0a0b] font-sans text-[#0b0b0c] dark:text-[#f4f3ee] antialiased selection:bg-[#0052ff] selection:text-white dark:selection:bg-sky-400 dark:selection:text-[#0a0a0b]">
+    <!-- Subtle Architectural Background Texture -->
+    <div class="page-bg-mesh"></div>
 
-  <!-- Subtle Ambient Background Light -->
-  <div class="page-bg-mesh"></div>
-
-  <!-- ─── HEADER / NAVBAR ─── -->
-  <header
-    class="sticky top-0 z-50 border-b border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#090d16]/90 backdrop-blur-xl transition-all">
-    <div class="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-3.5">
-      <!-- Logo / Brand -->
-      <a href="#home" class="group flex items-center gap-2.5">
-        <span
-          class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 font-bold text-white text-xs shadow-sm transition-transform duration-200 group-hover:scale-105">
-          KP
-        </span>
-        <div class="flex flex-col">
+    <!-- ═══════════════════════════════════════════════════════════════════════
+       HEADER / FULL-WIDTH ARCHITECTURAL NAVIGATION BAR
+       ═══════════════════════════════════════════════════════════════════════ -->
+    <header
+      class="sticky top-0 z-50 w-full border-b border-[#0b0b0c] dark:border-[#f4f3ee]/20 bg-[#f4f3ee]/95 dark:bg-[#0a0a0b]/95 backdrop-blur-md transition-colors">
+      <div
+        class="flex w-full items-center justify-between px-4 sm:px-6 lg:px-10 py-3">
+        <!-- Brand Stamp -->
+        <a href="#home" class="group flex items-center gap-3">
           <span
-            class="text-sm font-bold tracking-tight text-slate-900 dark:text-white transition-colors group-hover:text-sky-600 dark:group-hover:text-sky-400">
-            Kim Arvin Pinili
+            class="flex h-9 w-9 items-center justify-center bg-[#0b0b0c] dark:bg-[#f4f3ee] font-display font-bold text-[#f4f3ee] dark:text-[#0a0a0b] text-sm tracking-tight transition-colors group-hover:bg-[#0052ff] dark:group-hover:bg-sky-400 group-hover:text-white dark:group-hover:text-[#0a0a0b]">
+            KP
           </span>
-          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Full-Stack Web Dev</span>
-        </div>
-      </a>
+          <div class="flex flex-col leading-tight">
+            <span
+              class="font-display text-sm font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors group-hover:text-[#0052ff] dark:group-hover:text-sky-400">
+              Kim Arvin Pinili
+            </span>
+            <span
+              class="font-mono text-[10px] uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+              Full-Stack Web Dev
+            </span>
+          </div>
+        </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="site-nav hidden lg:block relative">
-        <ul class="flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 relative">
-          <li>
-            <a class="transition-colors hover:text-slate-950 dark:hover:text-white px-3 py-1.5 rounded-full relative z-10 block"
-              href="#home">Home</a>
-          </li>
-          <li>
-            <a class="transition-colors hover:text-slate-950 dark:hover:text-white px-3 py-1.5 rounded-full relative z-10 block"
-              href="#about">About</a>
-          </li>
-          <li>
-            <a class="transition-colors hover:text-slate-950 dark:hover:text-white px-3 py-1.5 rounded-full relative z-10 block"
-              href="#skills">Skills</a>
-          </li>
-          <li>
-            <a class="transition-colors hover:text-slate-950 dark:hover:text-white px-3 py-1.5 rounded-full relative z-10 block"
-              href="#projects">Projects</a>
-          </li>
-          <li>
-            <a class="transition-colors hover:text-slate-950 dark:hover:text-white px-3 py-1.5 rounded-full relative z-10 block"
-              href="#services">Services</a>
-          </li>
-          <li>
-            <a class="transition-colors hover:text-slate-950 dark:hover:text-white px-3 py-1.5 rounded-full relative z-10 block"
-              href="#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
+        <!-- Desktop Navigation & Mobile Drawer -->
+        <nav class="site-nav relative">
+          <ul
+            class="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider relative">
+            <li>
+              <a
+                class="px-3.5 py-1.5 relative z-10 block transition-colors"
+                href="#home"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                class="px-3.5 py-1.5 relative z-10 block transition-colors"
+                href="#work"
+                >Work</a
+              >
+            </li>
+            <li>
+              <a
+                class="px-3.5 py-1.5 relative z-10 block transition-colors"
+                href="#about"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                class="px-3.5 py-1.5 relative z-10 block transition-colors"
+                href="#contact"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
 
-      <!-- Right Header Actions (Theme Toggle & CTA) -->
-      <div class="flex items-center gap-2.5">
-        <!-- Theme Toggle Button -->
-        <button id="theme-toggle" aria-label="Toggle theme" title="Toggle night / light appearance"
-          class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-2xs transition-all hover:border-slate-400 hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:border-white/20 dark:hover:bg-white/10">
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg class="sun-icon h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg class="moon-icon h-4 w-4 text-slate-700 dark:text-slate-300" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-
-        <!-- Desktop Direct Action -->
-        <div class="hidden lg:flex items-center">
-          <a href="#contact"
-            class="inline-flex items-center gap-1.5 rounded-full border border-sky-600/30 bg-sky-50 dark:bg-sky-500/10 dark:border-sky-500/20 px-3.5 py-1.5 text-xs font-semibold text-sky-800 dark:text-sky-300 transition-all duration-200 hover:bg-sky-600 hover:text-white dark:hover:bg-sky-500 dark:hover:text-slate-950 shadow-xs">
-            <span>Let's Talk</span>
-            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        <!-- Right Actions: Theme Switch, CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="theme-toggle"
+            aria-label="Toggle theme"
+            title="Toggle night / light appearance"
+            class="flex h-9 w-9 items-center justify-center border border-[#0b0b0c]/25 dark:border-[#f4f3ee]/25 bg-white dark:bg-[#111114] text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:border-[#0b0b0c] dark:hover:border-[#f4f3ee]">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg
+              class="sun-icon h-4 w-4 text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg
+              class="moon-icon h-4 w-4 text-[#0b0b0c] dark:text-[#f4f3ee]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <a
+            href="#contact"
+            class="hidden lg:inline-flex items-center gap-2 border border-[#0b0b0c] dark:border-[#f4f3ee] bg-[#0b0b0c] dark:bg-[#f4f3ee] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#f4f3ee] dark:text-[#0a0a0b] transition-colors hover:bg-[#0052ff] hover:border-[#0052ff] hover:text-white dark:hover:bg-sky-400 dark:hover:border-sky-400 dark:hover:text-[#0a0a0b]">
+            <span>Let's Talk</span>
+            <span aria-hidden="true">&#8599;</span>
           </a>
+
+          <button
+            class="nav-toggle lg:hidden border border-[#0b0b0c]/25 dark:border-[#f4f3ee]/25 bg-white dark:bg-[#111114]"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+       MAIN CONTENT — FULL-WIDTH EDITORIAL COMPOSITION
+       ═══════════════════════════════════════════════════════════════════════ -->
+    <main class="relative w-full">
+      <!-- ─── 1. HERO SECTION (MONUMENTAL FULL-WIDTH MASTHEAD + ASYMMETRICAL GRID) ─── -->
+      <section
+        id="home"
+        class="relative w-full lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col">
+        <!-- Edge-to-Edge Editorial Meta Strip -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-4 sm:px-6 lg:px-10 py-2.5 font-mono text-[11px] uppercase tracking-widest text-neutral-700 dark:text-neutral-300 reveal-fade">
+          <div
+            class="flex items-center gap-2 font-bold text-[#0b0b0c] dark:text-[#f4f3ee]">
+            <span class="pulse-dot"></span>
+            <span>Open to Opportunities</span>
+          </div>
+          <div class="hidden md:block">
+            B.S. Computer Science &mdash; Class of 2026
+          </div>
+          <div>Cavite, Philippines</div>
         </div>
 
-        <!-- Mobile Hamburger Button -->
-        <button
-          class="nav-toggle lg:hidden border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-white/10"
-          aria-label="Toggle navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+        <!-- Full-Width Asymmetrical 12-Col Editorial Grid -->
+        <div class="grid w-full lg:grid-cols-12 lg:flex-1">
+          <!-- Left Editorial Column (7 Cols) -->
+          <div
+            class="flex flex-col justify-between lg:col-span-7 lg:border-r border-hairline">
+            <div
+              class="flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-10 xl:px-14 py-12 sm:py-16 lg:py-16">
+              <h1
+                class="display-masthead text-[#0b0b0c] dark:text-[#f4f3ee] reveal-clip">
+                <span class="block">Kim Arvin</span>
+                <span class="block text-outline mt-1">Pinili</span>
+              </h1>
 
-  <!-- ─── MAIN CONTENT ─── -->
-  <main class="relative">
+              <p
+                class="mt-4 sm:mt-5 font-editorial-serif text-[clamp(2rem,4.4vw,4.15rem)] leading-[0.98] text-[#0052ff] dark:text-sky-400 reveal-clip reveal-delay-1">
+                Full-Stack Developer
+              </p>
 
-    <!-- ─── 1. HERO SECTION ─── -->
-    <section id="home" class="relative px-5 pt-12 pb-16 md:pt-16 md:pb-24 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-
-          <!-- Hero Copy (7 cols on lg) -->
-          <div class="lg:col-span-7 reveal">
-            <!-- Availability Pill -->
-            <div class="badge-pill mb-4">
-              <span class="pulse-dot"></span>
-              <span>Open to Opportunities</span>
-            </div>
-
-            <!-- Main Heading (Clean, punchy, elegant) -->
-            <h1
-              class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-[1.15]">
-              Building clean &amp; intuitive <span class="text-sky-700 dark:text-sky-400">web apps</span>.
-            </h1>
-
-            <!-- Introduction (Short & readable) -->
-            <p class="mt-4 text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200">
-              Hi, I'm <strong class="text-slate-950 dark:text-white font-bold">Kim Arvin Pinili</strong>. A graduating Computer Science student crafting responsive full-stack applications with React, PHP, and MySQL.
-            </p>
-
-            <!-- Action Buttons -->
-            <div class="mt-6 flex flex-wrap items-center gap-3">
-              <a href="#projects" class="btn-primary">
-                <span>View Projects</span>
-                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
-              </a>
-              <a href="#contact" class="btn-secondary">
-                <span>Get in Touch</span>
-              </a>
-            </div>
-
-            <!-- Email One-Click Copy Strip -->
-            <div class="mt-6 flex flex-wrap items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-              <span class="font-semibold text-slate-900 dark:text-slate-100">Email:</span>
-              <button id="copy-email-btn"
-                class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-2.5 py-1 text-xs text-slate-900 dark:text-slate-100 font-medium transition-colors hover:border-sky-500 dark:hover:border-sky-400 hover:bg-sky-50 dark:hover:bg-white/10 shadow-2xs"
-                title="Copy email to clipboard">
-                <svg class="h-3.5 w-3.5 text-sky-700 dark:text-sky-400" fill="none" viewBox="0 0 24 24"
-                  stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span class="font-mono text-[11px] font-semibold text-slate-950 dark:text-white">kimarvinchosen@gmail.com</span>
-              </button>
-              <span id="copy-feedback"
-                class="text-slate-700 dark:text-slate-400 text-[11px] font-medium transition-colors">Click to copy</span>
-            </div>
-
-            <!-- Key Metrics Strip -->
-            <div class="mt-8 grid grid-cols-3 gap-3 border-t border-slate-200 dark:border-white/10 pt-6">
-              <div>
-                <div class="text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">2026</div>
-                <div class="text-xs uppercase tracking-wider text-slate-700 dark:text-slate-400 font-semibold mt-0.5">
-                  Graduation</div>
+              <!-- Action Buttons -->
+              <div
+                class="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5 reveal-fade reveal-delay-2">
+                <a href="#work" class="btn-primary">
+                  <span>View Work</span>
+                  <svg
+                    class="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </a>
+                <a href="#contact" class="btn-secondary">
+                  <span>Get in Touch</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
-              <div>
-                <div class="text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">5+</div>
-                <div class="text-xs uppercase tracking-wider text-slate-700 dark:text-slate-400 font-semibold mt-0.5">
-                  Core Modules</div>
+            </div>
+
+            <!-- Flush Bottom 3-Column Editorial Metrics Bar -->
+            <div
+              class="grid grid-cols-3 border-t border-hairline editorial-surface reveal-stagger">
+              <div
+                class="min-w-0 border-r border-hairline px-3 sm:px-6 lg:px-10 py-5 sm:py-6">
+                <div
+                  class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  2026
+                </div>
+                <div
+                  class="mt-1 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider sm:tracking-widest text-neutral-600 dark:text-neutral-400">
+                  Graduation
+                </div>
               </div>
-              <div>
-                <div class="text-xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-2xl">10+</div>
-                <div class="text-xs uppercase tracking-wider text-slate-700 dark:text-slate-400 font-semibold mt-0.5">
-                  Technologies</div>
+              <div
+                class="min-w-0 border-r border-hairline px-3 sm:px-6 lg:px-10 py-5 sm:py-6">
+                <div
+                  class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  5+
+                </div>
+                <div
+                  class="mt-1 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider sm:tracking-widest text-neutral-600 dark:text-neutral-400">
+                  Core Modules
+                </div>
+              </div>
+              <div class="min-w-0 px-3 sm:px-6 lg:px-10 py-5 sm:py-6">
+                <div
+                  class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  10+
+                </div>
+                <div
+                  class="mt-1 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider sm:tracking-widest text-neutral-600 dark:text-neutral-400">
+                  Technologies
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Hero Visual Portrait (5 cols on lg) -->
-          <div class="lg:col-span-5 reveal reveal-delay-1">
-            <div class="relative mx-auto max-w-xs sm:max-w-sm lg:max-w-none">
-              <!-- Framed Portrait Card -->
-              <div class="glass-panel relative rounded-2xl p-2.5 shadow-md transition-all duration-200">
-                <div class="relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10">
-                  <img src="images/me.png" alt="Kim Arvin Pinili"
-                    class="h-[22rem] w-full object-cover object-center sm:h-[26rem] lg:h-[28rem]" />
-                  <div
-                    class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <!-- Right Editorial Portrait Column (5 Cols — Full-Bleed inside Grid Cell) -->
+          <div
+            class="flex flex-col border-t lg:border-t-0 border-hairline lg:col-span-5 reveal-media reveal-delay-1">
+            <div
+              class="editorial-frame relative flex-none h-[24rem] sm:h-[30rem] lg:flex-1 lg:h-auto lg:min-h-[29rem] xl:min-h-[33rem]">
+              <img
+                src="images/me.png"
+                alt="Kim Arvin Pinili"
+                class="h-full w-full lg:absolute lg:inset-0 object-cover object-top" />
+            </div>
+            <!-- Flush Portrait Caption Bar -->
+            <div
+              class="flex items-center justify-between border-t border-hairline editorial-surface px-4 sm:px-6 py-3.5 font-mono text-[11px] uppercase tracking-wider">
+              <span class="font-bold text-[#0b0b0c] dark:text-[#f4f3ee]"
+                >React &bull; PHP &bull; MySQL</span
+              >
+              <span class="text-[#0052ff] dark:text-sky-400 font-bold"
+                >Cavite, PH</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
 
-                  <!-- Floating Badge at bottom of image -->
-                  <div
-                    class="absolute bottom-3 left-3 right-3 rounded-lg border border-white/30 dark:border-white/10 bg-white/95 dark:bg-[#0f1422]/95 p-2.5 backdrop-blur-md shadow-sm">
-                    <div class="flex items-center justify-between">
-                      <div>
-                        <div class="text-xs font-bold text-slate-950 dark:text-white">Kim Arvin Pinili</div>
-                        <div class="text-[11px] text-sky-800 dark:text-sky-400 font-semibold">Web Developer</div>
-                      </div>
+      <!-- ─── 2. TECH STACK SECTION (BORDERLESS FULL-WIDTH WAVY ICON RIBBON) ─── -->
+      <section
+        id="tech-stack"
+        class="relative w-full min-h-[85svh] lg:min-h-[calc(100svh-4rem)] flex flex-col justify-center pt-10 sm:pt-14 lg:pt-16 pb-20 sm:pb-28 lg:pb-32">
+        <!-- Minimal Full-Width Section Header -->
+        <div class="px-4 sm:px-6 lg:px-10 pb-8 lg:pb-12">
+          <h2
+            class="display-section text-[#0b0b0c] dark:text-[#f4f3ee] reveal-clip">
+            Tech Stack
+          </h2>
+        </div>
+
+        <!-- Full-Bleed Connected Two-Row Serpentine Wavy Icon Track -->
+        <div class="skills-marquee reveal-stage reveal-delay-1">
+          <div class="serpentine-track">
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="React"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none">
+                  <title>React</title>
+                  <circle cx="12" cy="12" r="2.1" fill="#61DAFB" />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10"
+                    ry="4.1"
+                    stroke="#61DAFB"
+                    stroke-width="1.45" />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10"
+                    ry="4.1"
+                    stroke="#61DAFB"
+                    stroke-width="1.45"
+                    transform="rotate(60 12 12)" />
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10"
+                    ry="4.1"
+                    stroke="#61DAFB"
+                    stroke-width="1.45"
+                    transform="rotate(120 12 12)" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="TypeScript"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24">
+                  <title>TypeScript</title>
+                  <rect x="1" y="1" width="22" height="22" fill="#3178C6" />
+                  <path
+                    fill="#FFFFFF"
+                    d="M3.6 11.4h7.2v1.9H8.35v7.6H6.05v-7.6H3.6v-1.9zm12.6 9.75c-1.78 0-3.15-.65-3.92-1.85l1.75-1.08c.46.76 1.24 1.2 2.15 1.2 1.05 0 1.65-.45 1.65-1.1 0-.74-.54-1.03-1.85-1.58l-.68-.29c-1.74-.72-2.73-1.64-2.73-3.18 0-1.59 1.26-2.72 3.22-2.72 1.42 0 2.45.48 3.18 1.68l-1.7 1.05c-.38-.62-.78-.88-1.48-.88-.68 0-1.1.4-1.1.88 0 .62.42.88 1.58 1.38l.68.29c2.02.84 3 1.72 3 3.44 0 1.88-1.48 2.96-3.75 2.96z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="JavaScript (ES6+)"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24">
+                  <title>JavaScript (ES6+)</title>
+                  <rect x="1" y="1" width="22" height="22" fill="#0B0B0C" />
+                  <path
+                    fill="#F7DF1E"
+                    d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Vite"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none">
+                  <title>Vite</title>
+                  <defs>
+                    <linearGradient
+                      id="vite-shield-grad"
+                      x1="2"
+                      y1="2"
+                      x2="22"
+                      y2="21"
+                      gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#41D1FF" />
+                      <stop offset="100%" stop-color="#BD34FE" />
+                    </linearGradient>
+                    <linearGradient
+                      id="vite-bolt-grad"
+                      x1="9"
+                      y1="2"
+                      x2="15"
+                      y2="19"
+                      gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFEA83" />
+                      <stop offset="15%" stop-color="#FFDD35" />
+                      <stop offset="100%" stop-color="#FFA800" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#vite-shield-grad)"
+                    d="M22.52 3.84L12.63 21.52a.72.72 0 0 1-1.26 0L1.48 3.84a.72.72 0 0 1 .76-1.06l9.64 1.72a.72.72 0 0 0 .25 0l9.64-1.72a.72.72 0 0 1 .75 1.06z" />
+                  <path
+                    fill="url(#vite-bolt-grad)"
+                    d="M16.45 1.9l-7.2 1.41a.36.36 0 0 0-.29.33l-.44 7.49a.36.36 0 0 0 .44.37l2-.46a.36.36 0 0 1 .43.42l-.6 2.91a.36.36 0 0 0 .45.42l1.24-.38a.36.36 0 0 1 .46.42l-.94 4.58c-.06.28.32.44.48.2l.1-.16 5.95-11.86a.36.36 0 0 0-.39-.52l-2.06.4a.36.36 0 0 1-.42-.45l1.34-4.66a.36.36 0 0 0-.45-.45z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Tailwind CSS"
+                  class="marquee-icon"
+                  viewBox="0 2.5 24 19"
+                  fill="#06B6D4">
+                  <title>Tailwind CSS</title>
+                  <path
+                    d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624.977.994 2.338 2.376 5.312 2.376 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624-.977-.994-2.338-2.376-5.312-2.376z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="HTML5"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24">
+                  <title>HTML5</title>
+                  <polygon
+                    points="4,3 20,3 19,19 12,21.5 5,19"
+                    fill="#FFFFFF" />
+                  <path
+                    fill="#E34F26"
+                    d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="CSS3"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24">
+                  <title>CSS3</title>
+                  <polygon
+                    points="4,3 20,3 19,19 12,21.5 5,19"
+                    fill="#FFFFFF" />
+                  <path
+                    fill="#1572B6"
+                    d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Bootstrap"
+                  class="marquee-icon"
+                  viewBox="0 0 256 204">
+                  <title>Bootstrap</title>
+                  <rect x="55" y="36" width="146" height="132" fill="#FFFFFF" />
+                  <path
+                    fill="#7952B3"
+                    d="M53.172 0C38.565 0 27.756 12.785 28.24 26.65c.465 13.32-.139 30.573-4.482 44.642C19.402 85.402 12.034 94.34 0 95.488v12.956c12.034 1.148 19.402 10.086 23.758 24.197 4.343 14.069 4.947 31.32 4.482 44.641-.484 13.863 10.325 26.65 24.934 26.65h149.673c14.608 0 25.414-12.785 24.93-26.65-.464-13.32.139-30.572 4.482-44.641 4.359-14.11 11.707-23.05 23.741-24.197V95.488c-12.034-1.148-19.382-10.086-23.74-24.196-4.344-14.067-4.947-31.321-4.483-44.642C228.261 12.787 217.455 0 202.847 0H53.17h.002ZM173.56 125.533c0 19.092-14.24 30.67-37.872 30.67h-40.23a4.339 4.339 0 0 1-4.338-4.339V52.068a4.339 4.339 0 0 1 4.339-4.34h39.999c19.705 0 32.637 10.675 32.637 27.063 0 11.503-8.7 21.801-19.783 23.604v.601c15.089 1.655 25.248 12.104 25.248 26.537Zm-42.26-64.05h-22.937v32.4h19.32c14.934 0 23.17-6.014 23.17-16.764 0-10.073-7.082-15.636-19.552-15.636Zm-22.937 45.256v35.705h23.782c15.548 0 23.786-6.239 23.786-17.965 0-11.728-8.467-17.742-24.786-17.742h-22.782v.002Z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="PHP"
+                  class="marquee-icon"
+                  viewBox="0 4 24 16"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <title>PHP</title>
+                  <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="10.8"
+                    ry="6.4"
+                    fill="#777BB4"
+                    stroke="#4F5B93"
+                    stroke-width="0.9" />
+                  <path
+                    d="M5.5 15l1-5h1.3a1 1 0 0 1 .98 1.18l-.16.82a1 1 0 0 1-.98.82H5.94"
+                    stroke="#FFFFFF"
+                    stroke-width="1.6" />
+                  <path
+                    d="M10.4 13l1-5m-.4 2h1.7a1 1 0 0 1 .98 1.18l-.38 1.82"
+                    stroke="#FFFFFF"
+                    stroke-width="1.6" />
+                  <path
+                    d="M15 15l1-5h1.3a1 1 0 0 1 .98 1.18l-.16.82a1 1 0 0 1-.98.82h-1.7"
+                    stroke="#FFFFFF"
+                    stroke-width="1.6" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Laravel"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <title>Laravel</title>
+                  <path
+                    stroke="#FF2D20"
+                    stroke-width="1.4"
+                    d="M3.30 7.34L7.54 4.89M7.54 4.89L11.79 7.34M11.79 7.34L7.54 9.79M7.54 9.79L3.30 7.34M3.30 7.34L3.30 17.14M7.54 9.79L7.54 15.18M11.79 7.34L11.79 12.73M3.30 17.14L11.36 21.80M11.36 21.80L20.70 16.41M20.70 16.41L20.70 12.00M7.54 15.18L11.36 17.39M11.36 17.39L11.36 21.80M11.36 17.39L20.70 12.00M20.70 12.00L16.88 9.79M11.36 12.98L16.88 9.79M7.54 15.18L11.36 12.98M16.03 14.70L16.03 19.11M12.64 4.16L16.03 2.20M16.03 2.20L19.43 4.16M19.43 4.16L16.03 6.12M16.03 6.12L12.64 4.16M12.64 4.16L12.64 8.32M16.03 6.12L16.03 10.29M19.43 4.16L19.43 8.32M12.64 8.32L16.03 10.29M16.03 10.29L19.43 8.32" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="MySQL"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <title>MySQL</title>
+                  <path
+                    d="M13 21c-1.427 -1.026 -3.59 -3.854 -4 -6c-.486 .77 -1.501 2 -2 2c-1.499 -.888 -.574 -3.973 0 -6c-1.596 -1.433 -2.468 -2.458 -2.5 -4c-3.35 -3.44 -.444 -5.27 2.5 -3h1c8.482 .5 6.421 8.07 9 11.5c2.295 .522 3.665 2.254 5 3.5c-2.086 -.2 -2.784 -.344 -3.5 0c.478 1.64 2.123 2.2 3.5 3"
+                    stroke="#00758F"
+                    stroke-width="1.8" />
+                  <circle cx="9" cy="7" r="1.05" fill="#F29111" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="REST API"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <title>REST API</title>
+                  <path
+                    d="M6.5 4.5C4.8 4.5 4.2 5.3 4.2 6.8v2.9c0 1.1-.6 1.9-1.7 2.3 1.1.4 1.7 1.2 1.7 2.3v2.9c0 1.5.6 2.3 2.3 2.3"
+                    stroke="#6366F1"
+                    stroke-width="2" />
+                  <path
+                    d="M17.5 4.5c1.7 0 2.3.8 2.3 2.3v2.9c0 1.1.6 1.9 1.7 2.3-1.1.4-1.7 1.2-1.7 2.3v2.9c0 1.5-.6 2.3-2.3 2.3"
+                    stroke="#6366F1"
+                    stroke-width="2" />
+                  <path
+                    d="M8 9.2h7.6M13.6 7l2.2 2.2-2.2 2.2"
+                    stroke="#0EA5E9"
+                    stroke-width="1.9" />
+                  <path
+                    d="M16 14.8H8.4M10.4 12.6L8.2 14.8l2.2 2.2"
+                    stroke="#10B981"
+                    stroke-width="1.9" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Node.js"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="#5FA04E">
+                  <title>Node.js</title>
+                  <path
+                    d="M11.998 24c-.321 0-.641-.084-.922-.247L8.14 22.016c-.438-.245-.224-.332-.08-.383c.585-.203.703-.25 1.328-.604c.065-.037.151-.023.218.017l2.256 1.339a.29.29 0 0 0 .272 0l8.795-5.076a.28.28 0 0 0 .134-.238V6.921a.28.28 0 0 0-.137-.242l-8.791-5.072a.28.28 0 0 0-.271 0L3.075 6.68a.28.28 0 0 0-.139.241v10.15a.27.27 0 0 0 .139.235l2.409 1.392c1.307.654 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.112.255.253v10.021c0 1.745-.95 2.745-2.604 2.745c-0.508 0-.909 0-2.026-.889l-2.046-1.182c-.279-.161-.45-.458-.45-.778V6.921c0-.32.171-.617.45-.778l8.791-5.072c.277-.16.618-.16.896 0l8.795 5.072c.279.161.45.458.45.778v10.153c0 .32-.171.617-.45.778l-8.795 5.076c-.281.163-.601.247-.922.247z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="npm"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24">
+                  <title>npm</title>
+                  <rect x="1" y="1" width="22" height="22" fill="#CB3837" />
+                  <path
+                    fill="#FFFFFF"
+                    d="M4.5 4.5h15v15h-4.8V9.3H9.3v10.2H4.5v-15z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Java"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <title>Java</title>
+                  <path
+                    d="M6 2v2M10 2v2M14 2v2"
+                    stroke="#F89820"
+                    stroke-width="1.85" />
+                  <path
+                    d="M16 8a1 1 0 0 1 1 1v7.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h13a4 4 0 1 1 0 8h-1M5 22h10"
+                    stroke="#5382A1"
+                    stroke-width="1.75" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Postman"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none">
+                  <title>Postman</title>
+                  <circle cx="12" cy="12" r="11" fill="#FF6C37" />
+                  <g transform="rotate(-42 12 12)">
+                    <ellipse
+                      cx="12"
+                      cy="12"
+                      rx="8.6"
+                      ry="3.2"
+                      stroke="#FFFFFF"
+                      stroke-width="1.3" />
+                    <circle cx="12" cy="12" r="4.1" fill="#FFFFFF" />
+                    <circle cx="12" cy="12" r="2.2" fill="#FF6C37" />
+                    <path d="M15.4 10.6l3.8 1.4-3.8 1.4v-2.8z" fill="#FFFFFF" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Git"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="#F05032">
+                  <title>Git</title>
+                  <path
+                    d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.381.166.674.485.832.896.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.721-.719-.721-1.884 0-2.604.217-.217.476-.368.755-.456V8.914c-.279-.088-.538-.239-.755-.456-.564-.563-.679-1.393-.346-2.062L8.273 3.733L.454 11.552c-.604.603-.604 1.582 0 2.188l10.479 10.478c.604.603 1.582.603 2.188 0l10.425-10.424c.604-.604.604-1.582 0-2.188z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="GitHub"
+                  class="marquee-icon text-[#181717] dark:text-[#f4f3ee]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor">
+                  <title>GitHub</title>
+                  <path
+                    d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.98-.399 3-.404 1.02.005 2.04.138 3 .404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Figma"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24">
+                  <title>Figma</title>
+                  <path fill="#F24E1E" d="M8.5 2a3.5 3.5 0 0 0 0 7H12V2H8.5z" />
+                  <path fill="#FF7262" d="M12 2v7h3.5a3.5 3.5 0 1 0 0-7H12z" />
+                  <path fill="#A259FF" d="M8.5 9a3.5 3.5 0 0 0 0 7H12V9H8.5z" />
+                  <circle cx="15.5" cy="12.5" r="3.5" fill="#1ABCFE" />
+                  <path
+                    fill="#0ACF83"
+                    d="M8.5 16a3.5 3.5 0 1 0 3.5 3.5V16H8.5z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Canva"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none">
+                  <title>Canva</title>
+                  <defs>
+                    <linearGradient
+                      id="canva-brand-grad"
+                      x1="3"
+                      y1="3"
+                      x2="21"
+                      y2="21"
+                      gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00C4CC" />
+                      <stop offset="55%" stop-color="#2D7AF6" />
+                      <stop offset="100%" stop-color="#7D2AE8" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="12" cy="12" r="11" fill="url(#canva-brand-grad)" />
+                  <path
+                    d="M15.4 8.3c-.9-1.1-2.2-1.6-3.7-1.4-2.8.4-4.6 3.1-4.3 6.1.3 2.5 2.1 4.1 4.4 4 1.5-.1 2.8-.9 3.7-2.2"
+                    stroke="#FFFFFF"
+                    stroke-width="2.3"
+                    stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Visual Studio Code"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="#007ACC">
+                  <title>Visual Studio Code</title>
+                  <path
+                    d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Claude"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="#D97757">
+                  <title>Claude</title>
+                  <path
+                    d="M12 0c.2 1.3.8 4.2 1.8 6.1 1 1.9 2.5 3.7 4.1 5.1 1.6 1.4 4.5 2.5 6.1 2.8-1.6.3-4.5 1.4-6.1 2.8-1.6 1.4-3.1 3.2-4.1 5.1-1 1.9-1.6 4.8-1.8 6.1-.2-1.3-.8-4.2-1.8-6.1-1-1.9-2.5-3.7-4.1-5.1-1.6-1.4-4.5-2.5-6.1-2.8 1.6-.3 4.5-1.4 6.1-2.8 1.6-1.4 3.1-3.2 4.1-5.1C11.2 4.2 11.8 1.3 12 0z" />
+                </svg>
+              </div>
+            </div>
+            <div class="serpentine-node">
+              <div class="marquee-bob">
+                <svg
+                  role="img"
+                  aria-label="Gemini"
+                  class="marquee-icon"
+                  viewBox="0 0 24 24"
+                  fill="none">
+                  <title>Gemini</title>
+                  <defs>
+                    <linearGradient
+                      id="gemini-brand-grad"
+                      x1="2"
+                      y1="2"
+                      x2="22"
+                      y2="22"
+                      gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1C7DFF" />
+                      <stop offset="50%" stop-color="#6B7BFF" />
+                      <stop offset="100%" stop-color="#B978DC" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#gemini-brand-grad)"
+                    d="M12 1c.4 6.4 4.6 10.6 11 11-6.4.4-10.6 4.6-11 11-.4-6.4-4.6-10.6-11-11C7.4 11.6 11.6 7.4 12 1z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 3. WORK SECTION (PROJECTS + INTEGRATED CAPABILITIES) ─── -->
+      <section id="work" class="section-divider relative w-full">
+        <!-- Self-Contained Projects Viewport Frame -->
+        <div
+          class="lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col lg:justify-between pb-14 sm:pb-20 lg:pb-24">
+          <!-- Full-Width Section Header Row -->
+          <div
+            class="border-b border-hairline px-4 sm:px-6 lg:px-10 py-10 lg:py-14 reveal-header">
+            <h2
+              class="display-section text-[#0b0b0c] dark:text-[#f4f3ee] reveal-clip">
+              Projects
+            </h2>
+          </div>
+
+          <div class="lg:flex-1 lg:flex lg:flex-col lg:justify-center">
+            <!-- ══════════════════════════════════════════════════════════════════
+           CLID (FULL-WIDTH EDITORIAL ENTRY)
+           ══════════════════════════════════════════════════════════════════ -->
+            <article
+              class="project-entry project-trigger w-full border-b border-hairline editorial-surface reveal"
+              data-project-open="academic-scheduler"
+              tabindex="0"
+              role="button"
+              aria-label="View Overview and Solution for CLID">
+              <div class="grid w-full lg:grid-cols-12">
+                <!-- Left Editorial Column (8 Cols) -->
+                <div
+                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-14 py-9 lg:py-14 lg:col-span-8 lg:border-r border-hairline">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span class="badge-pill">Thesis Project</span>
                       <span
-                        class="rounded-full bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-800 dark:text-slate-200">
-                        Cavite, PH
+                        class="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                        Full-Stack Web Application
                       </span>
                     </div>
+
+                    <h3
+                      class="project-title-link display-section mt-5 text-[#0b0b0c] dark:text-[#f4f3ee]"
+                      style="font-size: clamp(2rem, 4.4vw, 4rem)">
+                      CLID
+                    </h3>
+
+                    <p
+                      class="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+                      Web-based faculty loading and class scheduling system for
+                      CvSU Naic Campus built with React, PHP REST APIs, and
+                      MySQL—combining role-scoped load management, browser-side
+                      CSP backtracking with conflict checks, and transactional
+                      schedule saving.
+                    </p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── 2. ABOUT ME SECTION ─── -->
-    <section id="about" class="section-divider relative px-5 py-16 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-
-          <!-- About Visual (5 cols) -->
-          <div class="lg:col-span-5 reveal">
-            <div class="relative mx-auto max-w-xs sm:max-w-sm lg:max-w-none">
-              <div class="glass-panel relative rounded-2xl p-2.5 shadow-sm">
-                <div class="overflow-hidden rounded-xl border border-slate-200 dark:border-white/10">
-                  <img src="images/4.jpg" alt="Kim Arvin Pinili - About"
-                    class="h-80 w-full object-cover object-[center_60%] sm:h-96" />
-                </div>
-                <!-- Location & Role Pill -->
+                <!-- Right Specification & Action Column (4 Cols) -->
                 <div
-                  class="mt-2.5 flex items-center justify-between px-1 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                  <span class="flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-200">
-                    <svg class="h-3.5 w-3.5 text-sky-700 dark:text-sky-400" fill="none" viewBox="0 0 24 24"
-                      stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    Cavite, Philippines
-                  </span>
-                  <span class="text-slate-700 dark:text-slate-300 font-semibold">B.S. Computer Science</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- About Narrative (7 cols) -->
-          <div class="lg:col-span-7 reveal reveal-delay-1">
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">About Me</span>
-            <h2
-              class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Passionate about technology, clean architecture, and practical solutions.
-            </h2>
-            <p class="mt-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              I am a graduating Computer Science student focused on software engineering and full-stack web
-              development.
-              I take pride in translating complex requirements into organized, functional, and user-friendly digital
-              tools.
-            </p>
-            <p class="mt-3 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              My hands-on experience includes developing full-stack web systems from database architecture to
-              responsive UI.
-              I treat every project as an opportunity to build software that is maintainable, scalable, and easy for
-              end-users to navigate.
-            </p>
-
-            <!-- 3 Core Engineering Pillars -->
-            <div class="mt-6 grid gap-3.5 sm:grid-cols-3">
-              <div class="glass-panel card-hover rounded-xl p-3.5">
-                <div class="text-lg">⚡</div>
-                <h3 class="mt-1 text-xs font-bold text-slate-900 dark:text-white">Clean Code</h3>
-                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Committed to modular structure, readability, and DRY principles.
-                </p>
-              </div>
-              <div class="glass-panel card-hover rounded-xl p-3.5">
-                <div class="text-lg">🎯</div>
-                <h3 class="mt-1 text-xs font-bold text-slate-900 dark:text-white">Problem Solving</h3>
-                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Focusing on the root cause to build durable, scalable solutions.
-                </p>
-              </div>
-              <div class="glass-panel card-hover rounded-xl p-3.5">
-                <div class="text-lg">🚀</div>
-                <h3 class="mt-1 text-xs font-bold text-slate-900 dark:text-white">Continuous Growth</h3>
-                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Always learning modern tools, frameworks, and engineering standards.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── 3. SKILLS & TECH STACK SECTION ─── -->
-    <section id="skills" class="section-divider relative px-5 py-16 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-        <div class="text-center max-w-xl mx-auto reveal">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">Tech Stack &amp;
-            Tools</span>
-          <h2 class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Technologies I work with
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
-            A comprehensive overview of the programming languages, frameworks, databases, and tools in my development
-            workflow.
-          </p>
-        </div>
-
-        <!-- Categorized Skills Grid -->
-        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal reveal-delay-1">
-
-          <!-- Category 1: Frontend -->
-          <div class="glass-panel card-hover rounded-xl p-4">
-            <div class="flex items-center gap-2 text-sky-800 dark:text-sky-400 mb-3">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              </svg>
-              <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Frontend</h3>
-            </div>
-            <ul class="space-y-1.5 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                <span>React</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                <span>JavaScript (ES6+)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                <span>Tailwind CSS</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                <span>HTML5 &amp; CSS3</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                <span>Bootstrap</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Category 2: Backend & Database -->
-          <div class="glass-panel card-hover rounded-xl p-4">
-            <div class="flex items-center gap-2 text-teal-800 dark:text-teal-400 mb-3">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7zm0 5h16" />
-              </svg>
-              <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Backend &amp; DB
-              </h3>
-            </div>
-            <ul class="space-y-1.5 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400"></span>
-                <span>PHP</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400"></span>
-                <span>MySQL</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400"></span>
-                <span>Node.js</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400"></span>
-                <span>Java</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400"></span>
-                <span>RESTful APIs</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Category 3: Tools & Version Control -->
-          <div class="glass-panel card-hover rounded-xl p-4">
-            <div class="flex items-center gap-2 text-amber-800 dark:text-amber-400 mb-3">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Dev Tools</h3>
-            </div>
-            <ul class="space-y-1.5 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
-                <span>Git &amp; GitHub</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
-                <span>Visual Studio Code</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
-                <span>Figma (UI/UX)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-amber-400"></span>
-                <span>Responsive Design</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Category 4: AI & Modern Workflow -->
-          <div class="glass-panel card-hover rounded-xl p-4">
-            <div class="flex items-center gap-2 text-purple-800 dark:text-purple-400 mb-3">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Workflow &amp; AI
-              </h3>
-            </div>
-            <ul class="space-y-1.5 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
-                <span>Antigravity</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
-                <span>Claude</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
-                <span>Prompt Engineering</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-purple-600 dark:bg-purple-400"></span>
-                <span>Agile Principles</span>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-
-        <!-- Contained Skills Ticker Marquee -->
-        <div class="mt-10 skills-marquee py-3 border-y border-slate-300 dark:border-white/10">
-          <div
-            class="skills-marquee-track flex gap-8 items-center text-slate-700 dark:text-slate-300 text-xs font-semibold">
-            <!-- Set 1 -->
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>⚛️</span>
-              React</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>🐘</span>
-              PHP</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>🗄️</span>
-              MySQL</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>🎨</span>
-              Tailwind CSS</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>⚡</span>
-              JavaScript (ES6+)</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>🌐</span>
-              HTML5 / CSS3</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>☕</span>
-              Java</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>🟢</span>
-              Node.js</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>🐙</span>
-              Git &amp; GitHub</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>📐</span>
-              Figma</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"><span>💻</span>
-              VS Code</span>
-
-            <!-- Set 2 (for seamless loop) -->
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>⚛️</span> React</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>🐘</span> PHP</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>🗄️</span> MySQL</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>🎨</span> Tailwind CSS</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>⚡</span> JavaScript (ES6+)</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>🌐</span> HTML5 / CSS3</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>☕</span> Java</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>🟢</span> Node.js</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>🐙</span> Git &amp; GitHub</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>📐</span> Figma</span>
-            <span class="flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors"
-              aria-hidden="true"><span>💻</span> VS Code</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ─── 4. FEATURED PROJECTS (INTERACTIVE SHOWCASE) ─── -->
-    <section id="projects" class="section-divider relative px-5 py-16 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-
-        <!-- Section Header -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">Featured Work</span>
-            <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-              Projects &amp; System Architecture
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 max-w-md font-medium">
-            Click through the interactive modules below to explore the UI, workflows, and backend engineering logic.
-          </p>
-        </div>
-
-        <!-- ══════════════════════════════════════════════════════════════════
-             PROJECT 01: ACADEMIC SCHEDULER SYSTEM (INTERACTIVE SHOWCASE)
-             ══════════════════════════════════════════════════════════════════ -->
-        <div class="mt-10 glass-panel rounded-2xl p-5 sm:p-7 shadow-md reveal">
-          <!-- Top Project Meta Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
-            <div>
-              <div class="flex items-center gap-2.5">
-                <span class="badge-pill">Project 01 &bull; Flagship System</span>
-                <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
-                  Full-Stack Web App
-                </span>
-              </div>
-              <h3 class="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-                Academic Scheduler System
-              </h3>
-              <p class="mt-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200 max-w-2xl">
-                Automated university scheduling platform that eliminates room, instructor, and student cohort conflicts in real time.
-              </p>
-            </div>
-
-            <!-- Tech Stack Badges -->
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span class="rounded-md bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-500/30 px-2.5 py-1 font-bold text-sky-800 dark:text-sky-300">React</span>
-              <span class="rounded-md bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-500/30 px-2.5 py-1 font-bold text-teal-800 dark:text-teal-300">PHP</span>
-              <span class="rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-500/30 px-2.5 py-1 font-bold text-amber-900 dark:text-amber-300">MySQL</span>
-              <span class="rounded-md bg-purple-50 dark:bg-purple-950/50 border border-purple-300 dark:border-purple-500/30 px-2.5 py-1 font-bold text-purple-900 dark:text-purple-300">REST API</span>
-            </div>
-          </div>
-
-          <!-- Interactive Split Layout: Left Module Selector (4 cols) + Right Live Preview (8 cols) -->
-          <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:items-start">
-
-            <!-- Left Column: Interactive Module Switcher -->
-            <div class="lg:col-span-4 flex flex-col gap-2">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1 px-1">
-                Select System Module (6)
-              </div>
-
-              <!-- Horizontal scroll on mobile, vertical stack on desktop -->
-              <div id="scheduler-tabs" class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
-                <button type="button" class="project-tab-btn active" data-index="0">
-                  <span class="tab-num">01</span>
-                  <div class="text-left">
-                    <div class="font-bold text-xs sm:text-sm">Chairperson Dashboard</div>
-                    <div class="text-[11px] opacity-75 hidden sm:block">Live metrics &amp; conflict alerts</div>
-                  </div>
-                </button>
-
-                <button type="button" class="project-tab-btn" data-index="1">
-                  <span class="tab-num">02</span>
-                  <div class="text-left">
-                    <div class="font-bold text-xs sm:text-sm">Instructor Registry</div>
-                    <div class="text-[11px] opacity-75 hidden sm:block">Faculty load &amp; availability</div>
-                  </div>
-                </button>
-
-                <button type="button" class="project-tab-btn" data-index="2">
-                  <span class="tab-num">03</span>
-                  <div class="text-left">
-                    <div class="font-bold text-xs sm:text-sm">Faculty Grid Timetable</div>
-                    <div class="text-[11px] opacity-75 hidden sm:block">2D weekly matrix &amp; unit audit</div>
-                  </div>
-                </button>
-
-                <button type="button" class="project-tab-btn" data-index="3">
-                  <span class="tab-num">04</span>
-                  <div class="text-left">
-                    <div class="font-bold text-xs sm:text-sm">Student Section Schedules</div>
-                    <div class="text-[11px] opacity-75 hidden sm:block">Cohort lecture &amp; lab mapping</div>
-                  </div>
-                </button>
-
-                <button type="button" class="project-tab-btn" data-index="4">
-                  <span class="tab-num">05</span>
-                  <div class="text-left">
-                    <div class="font-bold text-xs sm:text-sm">Facility &amp; Room Console</div>
-                    <div class="text-[11px] opacity-75 hidden sm:block">Room capacity &amp; occupancy</div>
-                  </div>
-                </button>
-
-                <button type="button" class="project-tab-btn project-tab-logic" data-index="5">
-                  <span class="tab-num">⚡</span>
-                  <div class="text-left">
-                    <div class="font-bold text-xs sm:text-sm">Conflict Engine Logic</div>
-                    <div class="text-[11px] opacity-75 hidden sm:block">How the backend prevents clashes</div>
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            <!-- Right Column: Large Interactive Browser Window -->
-            <div class="lg:col-span-8">
-              <div class="browser-window shadow-lg">
-                <!-- Browser Top Bar -->
-                <div class="browser-header justify-between">
-                  <div class="flex items-center gap-1.5 min-w-0 flex-1">
-                    <span class="browser-dot browser-dot-close"></span>
-                    <span class="browser-dot browser-dot-min"></span>
-                    <span class="browser-dot browser-dot-max"></span>
-                    <div id="showcase-url" class="browser-address">localhost:5173/admin/dashboard</div>
-                  </div>
-
-                  <!-- Controls: Prev / Next / Zoom -->
-                  <div class="flex items-center gap-1.5 ml-2">
-                    <button type="button" id="showcase-prev" aria-label="Previous module" title="Previous module"
-                      class="flex h-6 w-6 items-center justify-center rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
-                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </button>
-                    <button type="button" id="showcase-next" aria-label="Next module" title="Next module"
-                      class="flex h-6 w-6 items-center justify-center rounded border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
-                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                    <button type="button" id="showcase-zoom-btn" title="View full screen"
-                      class="inline-flex items-center gap-1 rounded border border-sky-300 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 px-2 py-0.5 text-[11px] font-bold text-sky-800 dark:text-sky-300 hover:bg-sky-600 hover:text-white transition-colors">
-                      <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-                      </svg>
-                      <span class="hidden sm:inline">Expand</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- 1. Screenshot Viewport -->
-                <div id="showcase-image-panel" class="relative group cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-slate-950">
-                  <img id="showcase-img" src="images/media__1781340880330.png" alt="Chairperson Dashboard"
-                    class="h-64 sm:h-80 lg:h-[23rem] w-full object-cover object-top transition-all duration-300 group-hover:scale-[1.01]" />
-                  <div class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-slate-900/80 px-3 py-1 text-[11px] font-semibold text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
-                    Click to inspect full screen
-                  </div>
-                </div>
-
-                <!-- 2. "Under the Hood" Architecture & Logic Viewport (Hidden by default) -->
-                <div id="showcase-logic-panel" class="hidden h-64 sm:h-80 lg:h-[23rem] overflow-y-auto bg-slate-900 text-slate-100 p-4 sm:p-6 font-sans">
-                  <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                    <div>
-                      <span class="text-[10px] font-mono uppercase tracking-wider text-sky-400">Full-Stack Architecture</span>
-                      <h4 class="text-sm sm:text-base font-bold text-white">How Real-Time Conflict Prevention Works</h4>
+                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-7 lg:py-14 lg:col-span-4 border-t lg:border-t-0 border-hairline">
+                  <div>
+                    <div
+                      class="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                      Technology Stack
                     </div>
-                    <span class="rounded bg-emerald-500/20 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
-                      Zero Double-Bookings
+                    <div
+                      class="mt-3 flex flex-wrap gap-2 font-mono text-xs font-bold uppercase">
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]"
+                        >React</span
+                      >
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]"
+                        >PHP</span
+                      >
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]"
+                        >MySQL</span
+                      >
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-2.5 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]"
+                        >REST API</span
+                      >
+                    </div>
+                  </div>
+
+                  <div
+                    class="mt-8 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-hairline">
+                    <span
+                      class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+                      5 UI Modules + Conflict Engine
+                    </span>
+                    <span class="project-detail-cue">
+                      <span>Overview &amp; Solution</span>
+                      <span class="cue-arrow" aria-hidden="true">&#8599;</span>
                     </span>
                   </div>
+                </div>
+              </div>
+            </article>
 
-                  <!-- 3-Step Visual Pipeline -->
-                  <div class="mt-4 grid gap-2.5 sm:grid-cols-3 text-xs">
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-3">
-                      <div class="font-mono text-[10px] text-sky-400 font-bold">1. REACT CLIENT</div>
-                      <div class="mt-1 font-bold text-white">State &amp; Slot Selection</div>
-                      <p class="mt-1 text-[11px] text-slate-300 leading-relaxed">
-                        Captures instructor, room, section, day, and start/end time payload.
-                      </p>
+            <!-- ══════════════════════════════════════════════════════════════════
+           WOODZONE (ASYMMETRICAL EDITORIAL ENTRY)
+           ══════════════════════════════════════════════════════════════════ -->
+            <article
+              class="project-entry project-trigger w-full reveal"
+              data-project-open="woodzone"
+              tabindex="0"
+              role="button"
+              aria-label="View Overview and Solution for Woodzone">
+              <div class="grid w-full lg:grid-cols-12">
+                <!-- Left Editorial Column (7 Cols) -->
+                <div
+                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-10 xl:px-14 py-9 lg:py-14 lg:col-span-7 lg:border-r border-hairline">
+                  <div>
+                    <div class="flex items-center gap-3">
+                      <span class="badge-pill">Latest Build</span>
                     </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-3">
-                      <div class="font-mono text-[10px] text-teal-400 font-bold">2. PHP REST API</div>
-                      <div class="mt-1 font-bold text-white">3-Way Overlap Audit</div>
-                      <p class="mt-1 text-[11px] text-slate-300 leading-relaxed">
-                        Checks if room, faculty, or student block is already occupied in that time window.
-                      </p>
-                    </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-3">
-                      <div class="font-mono text-[10px] text-amber-400 font-bold">3. MYSQL ENGINE</div>
-                      <div class="mt-1 font-bold text-white">Transactional Save</div>
-                      <p class="mt-1 text-[11px] text-slate-300 leading-relaxed">
-                        Commits schedule only when all 3 constraints pass with zero collisions.
-                      </p>
-                    </div>
-                  </div>
 
-                  <!-- Core SQL Overlap Query Preview -->
-                  <div class="mt-4 rounded-lg border border-white/10 bg-slate-950 p-3 font-mono text-[11px] text-slate-300 overflow-x-auto">
-                    <div class="text-[10px] text-slate-400 mb-1">// Core Interval Collision Query (PHP + PDO Prepared Statement)</div>
-                    <pre class="leading-relaxed"><span class="text-sky-400">SELECT</span> id, room_id, instructor_id, section_id <span class="text-sky-400">FROM</span> schedules
-<span class="text-sky-400">WHERE</span> day_of_week = :day
-  <span class="text-sky-400">AND</span> (:start_time &lt; end_time <span class="text-sky-400">AND</span> :end_time &gt; start_time)
-  <span class="text-sky-400">AND</span> (room_id = :room <span class="text-sky-400">OR</span> instructor_id = :instructor <span class="text-sky-400">OR</span> section_id = :section);</pre>
+                    <h3
+                      class="project-title-link display-section mt-5 text-[#0b0b0c] dark:text-[#f4f3ee]"
+                      style="font-size: clamp(2.2rem, 5vw, 4.5rem)">
+                      Woodzone
+                    </h3>
+
+                    <p
+                      class="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+                      Modern web application crafted with clean architecture,
+                      responsive product layouts, and an intuitive user
+                      experience.
+                    </p>
                   </div>
                 </div>
 
-                <!-- Bottom Active Module Info Bar -->
-                <div class="border-t border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-[#0f1422] p-4">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span id="showcase-step-badge" class="rounded bg-sky-600 px-1.5 py-0.5 text-[10px] font-mono font-bold text-white">MODULE 01</span>
-                        <h4 id="showcase-title" class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">
-                          Chairperson Dashboard
-                        </h4>
-                      </div>
-                      <p id="showcase-desc" class="mt-1 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
-                        Central administrative hub displaying real-time timetable health, active faculty counts, and automated conflict alerts.
-                      </p>
+                <!-- Right Highlights & Action Column (5 Cols) -->
+                <div
+                  class="flex flex-col justify-between px-4 sm:px-6 lg:px-10 py-7 lg:py-14 lg:col-span-5 border-t lg:border-t-0 border-hairline editorial-surface">
+                  <div>
+                    <div
+                      class="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                      Key Focus
                     </div>
+                    <ul
+                      class="mt-4 space-y-3 text-sm font-medium text-[#0b0b0c] dark:text-[#f4f3ee]">
+                      <li class="flex items-center gap-3">
+                        <span
+                          class="font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          >&#8594;</span
+                        >
+                        <span
+                          >Responsive catalog &amp; clean user interface</span
+                        >
+                      </li>
+                      <li class="flex items-center gap-3">
+                        <span
+                          class="font-mono text-xs font-bold text-[#0052ff] dark:text-sky-400"
+                          >&#8594;</span
+                        >
+                        <span
+                          >Structured data management &amp; smooth
+                          navigation</span
+                        >
+                      </li>
+                    </ul>
                   </div>
 
-                  <!-- Engineering Capability Pills -->
-                  <div id="showcase-pills" class="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-200/80 dark:border-white/10 pt-2.5 text-[11px]">
-                    <span class="font-bold text-slate-700 dark:text-slate-400 mr-1">Engineering Highlights:</span>
-                    <span class="rounded-full bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 px-2.5 py-0.5 font-semibold text-slate-800 dark:text-slate-200">REST API Aggregation</span>
-                    <span class="rounded-full bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 px-2.5 py-0.5 font-semibold text-slate-800 dark:text-slate-200">Real-Time Conflict Scan</span>
-                    <span class="rounded-full bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 px-2.5 py-0.5 font-semibold text-slate-800 dark:text-slate-200">Dynamic Status Counters</span>
+                  <div
+                    class="mt-8 flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-hairline">
+                    <div
+                      class="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase">
+                      <span
+                        class="border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-3 py-1 text-[#0b0b0c] dark:text-[#f4f3ee]">
+                        Web Application
+                      </span>
+                      <span
+                        class="border border-[#0052ff] dark:border-sky-400 px-3 py-1 text-[#0052ff] dark:text-sky-400">
+                        Responsive UI
+                      </span>
+                    </div>
+                    <span class="project-detail-cue">
+                      <span>Overview &amp; Solution</span>
+                      <span class="cue-arrow" aria-hidden="true">&#8599;</span>
+                    </span>
                   </div>
                 </div>
               </div>
-            </div>
-
+            </article>
           </div>
         </div>
 
         <!-- ══════════════════════════════════════════════════════════════════
-             PROJECT 02: WOODZONE (READY FOR LATEST PROJECT SCREENSHOTS & DETAILS)
-             ══════════════════════════════════════════════════════════════════ -->
-        <div class="mt-8 glass-panel rounded-2xl p-5 sm:p-7 shadow-md reveal">
-          <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-            <!-- Left Info (6 cols) -->
-            <div class="lg:col-span-6">
-              <div class="flex items-center gap-2.5">
-                <span class="badge-pill">Project 02 &bull; Latest Build</span>
+           OFFERINGS (EDITORIAL HEADER + 5-COLUMN INTERACTIVE EXPAND SHOWCASE)
+           ══════════════════════════════════════════════════════════════════ -->
+        <div
+          id="offerings"
+          class="offerings-section w-full border-t border-b border-hairline flex flex-col lg:min-h-[calc(100svh-4rem)] overflow-x-clip"
+          data-enter-dir="down">
+          <!-- High-Contrast Editorial Header Band -->
+          <div
+            class="offerings-hero relative w-full flex items-center justify-center px-4 sm:px-6 lg:px-10 py-10 sm:py-12 lg:py-14 overflow-hidden">
+            <h3
+              class="offerings-display"
+              aria-label="Offerings">
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 0">O</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 1">F</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 2">F</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 3">E</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 4">R</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 5">I</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 6">N</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 7">G</span></span>
+              <span class="off-letter-mask"><span class="off-letter" style="--letter-idx: 8">S</span></span>
+            </h3>
+          </div>
+
+          <!-- Interactive 5-Column Offerings Grid -->
+          <div
+            class="offerings-grid flex-1 w-full"
+            role="list"
+            aria-label="Offerings and services">
+            <!-- 1. UI/UX Design -->
+            <a
+              href="#contact"
+              class="offering-col"
+              role="listitem"
+              data-offering="ui-ux-design"
+              style="--col-idx: 0">
+              <div class="offering-head">
+                <span class="offering-title">UI/UX Design</span>
+                <span class="offering-head-arrow" aria-hidden="true">&#8599;</span>
               </div>
-              <h3 class="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-                Woodzone
-              </h3>
-              <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-                Modern web application crafted with clean architecture, responsive product layouts, and an intuitive user experience.
-              </p>
 
-              <!-- Key Capabilities List -->
-              <ul class="mt-4 space-y-1.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
-                <li class="flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                  <span>Responsive catalog &amp; clean user interface</span>
-                </li>
-                <li class="flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400"></span>
-                  <span>Structured data management &amp; smooth navigation</span>
-                </li>
-              </ul>
-
-              <div class="mt-5 flex flex-wrap gap-1.5 text-xs">
-                <span class="rounded-md bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 px-2.5 py-1 font-bold text-slate-800 dark:text-slate-200">Web Application</span>
-                <span class="rounded-md bg-sky-50 dark:bg-sky-950/50 border border-sky-300 dark:border-sky-500/30 px-2.5 py-1 font-bold text-sky-800 dark:text-sky-300">Responsive UI</span>
-              </div>
-            </div>
-
-            <!-- Right Preview Slot (6 cols) -->
-            <div class="lg:col-span-6">
-              <div class="browser-window">
-                <div class="browser-header">
-                  <span class="browser-dot browser-dot-close"></span>
-                  <span class="browser-dot browser-dot-min"></span>
-                  <span class="browser-dot browser-dot-max"></span>
-                  <div class="browser-address">woodzone / preview</div>
-                </div>
-                <div class="flex flex-col items-center justify-center h-56 sm:h-64 bg-slate-100/80 dark:bg-slate-900/70 p-6 text-center">
-                  <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400 mb-3">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+              <div class="offering-body">
+                <div class="offering-mid">
+                  <ul class="offering-bullets" aria-label="UI/UX Design details">
+                    <li>/ User Flows</li>
+                    <li>/ Wireframes</li>
+                    <li>/ UI Systems</li>
+                    <li>/ Responsive Layouts</li>
+                  </ul>
+                  <div class="offering-preview-box" aria-hidden="true">
+                    <img
+                      src="images/capabilities/web-design-left.jpg"
+                      alt=""
+                      loading="eager"
+                      decoding="async" />
                   </div>
-                  <div class="text-sm font-bold text-slate-950 dark:text-white">Woodzone Preview Slot Ready</div>
-                  <p class="mt-1 text-xs text-slate-700 dark:text-slate-400 max-w-xs">
-                    Share or drop your Woodzone screenshots into the <code class="font-mono text-sky-700 dark:text-sky-400">images/</code> folder to display them here.
+                </div>
+
+                <div class="offering-foot">
+                  <p class="offering-desc">
+                    Designing clear, intuitive interfaces structured around
+                    strong hierarchy and smooth user flows across desktop and
+                    mobile.
                   </p>
+                  <span class="offering-cta">
+                    <span>Discuss Project</span>
+                    <span class="offering-cta-arrow" aria-hidden="true">&#8594;</span>
+                  </span>
                 </div>
               </div>
-            </div>
+            </a>
+
+            <!-- 2. Web Development -->
+            <a
+              href="#contact"
+              class="offering-col"
+              role="listitem"
+              data-offering="web-development"
+              style="--col-idx: 1">
+              <div class="offering-head">
+                <span class="offering-title">Web Development</span>
+                <span class="offering-head-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+
+              <div class="offering-body">
+                <div class="offering-mid">
+                  <ul class="offering-bullets" aria-label="Web Development details">
+                    <li>/ Frontend &amp; Backend</li>
+                    <li>/ PHP &amp; Laravel</li>
+                    <li>/ MySQL Databases</li>
+                    <li>/ REST APIs</li>
+                  </ul>
+                  <div class="offering-preview-box" aria-hidden="true">
+                    <img
+                      src="images/capabilities/web-dev-left.jpg"
+                      alt=""
+                      loading="eager"
+                      decoding="async" />
+                  </div>
+                </div>
+
+                <div class="offering-foot">
+                  <p class="offering-desc">
+                    Building maintainable full-stack web applications from
+                    structured database schemas to fast, reliable browser
+                    interfaces.
+                  </p>
+                  <span class="offering-cta">
+                    <span>Discuss Project</span>
+                    <span class="offering-cta-arrow" aria-hidden="true">&#8594;</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 3. Website Redesign -->
+            <a
+              href="#contact"
+              class="offering-col"
+              role="listitem"
+              data-offering="website-redesign"
+              style="--col-idx: 2">
+              <div class="offering-head">
+                <span class="offering-title">Website Redesign</span>
+                <span class="offering-head-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+
+              <div class="offering-body">
+                <div class="offering-mid">
+                  <ul class="offering-bullets" aria-label="Website Redesign details">
+                    <li>/ UX Audit</li>
+                    <li>/ UI Modernization</li>
+                    <li>/ Mobile Fixes</li>
+                    <li>/ Cleaner Code</li>
+                  </ul>
+                  <div class="offering-preview-box" aria-hidden="true">
+                    <img
+                      src="images/capabilities/redesign-left.jpg"
+                      alt=""
+                      loading="eager"
+                      decoding="async" />
+                  </div>
+                </div>
+
+                <div class="offering-foot">
+                  <p class="offering-desc">
+                    Modernizing dated websites into sharper, responsive, and
+                    easier-to-navigate experiences without losing existing
+                    content.
+                  </p>
+                  <span class="offering-cta">
+                    <span>Discuss Project</span>
+                    <span class="offering-cta-arrow" aria-hidden="true">&#8594;</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 4. Chatbot -->
+            <a
+              href="#contact"
+              class="offering-col"
+              role="listitem"
+              data-offering="chatbot"
+              style="--col-idx: 3">
+              <div class="offering-head">
+                <span class="offering-title">Chatbot</span>
+                <span class="offering-head-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+
+              <div class="offering-body">
+                <div class="offering-mid">
+                  <ul class="offering-bullets" aria-label="Chatbot details">
+                    <li>/ Guided Flows</li>
+                    <li>/ FAQ Automation</li>
+                    <li>/ Web Integration</li>
+                    <li>/ Instant Support</li>
+                  </ul>
+                  <div class="offering-preview-box" aria-hidden="true">
+                    <img
+                      src="images/capabilities/chatbot-right.jpg"
+                      alt=""
+                      loading="eager"
+                      decoding="async" />
+                  </div>
+                </div>
+
+                <div class="offering-foot">
+                  <p class="offering-desc">
+                    Practical website assistants built to answer common visitor
+                    questions and route inquiries quickly around the clock.
+                  </p>
+                  <span class="offering-cta">
+                    <span>Discuss Project</span>
+                    <span class="offering-cta-arrow" aria-hidden="true">&#8594;</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 5. Consultancy -->
+            <a
+              href="#contact"
+              class="offering-col"
+              role="listitem"
+              data-offering="consultancy"
+              style="--col-idx: 4">
+              <div class="offering-head">
+                <span class="offering-title">Consultancy</span>
+                <span class="offering-head-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+
+              <div class="offering-body">
+                <div class="offering-mid">
+                  <ul class="offering-bullets" aria-label="Consultancy details">
+                    <li>/ System Planning</li>
+                    <li>/ Tech Stack Advice</li>
+                    <li>/ Database Design</li>
+                    <li>/ Code Review</li>
+                  </ul>
+                  <div class="offering-preview-box" aria-hidden="true">
+                    <img
+                      src="images/capabilities/consultancy.jpg"
+                      alt=""
+                      loading="eager"
+                      decoding="async" />
+                  </div>
+                </div>
+
+                <div class="offering-foot">
+                  <p class="offering-desc">
+                    Helping teams and projects choose practical architectures,
+                    clean data structures, and maintainable build plans before
+                    coding.
+                  </p>
+                  <span class="offering-cta">
+                    <span>Discuss Project</span>
+                    <span class="offering-cta-arrow" aria-hidden="true">&#8594;</span>
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- ─── 5. SERVICES SECTION ─── -->
-    <section id="services" class="section-divider relative px-5 py-16 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-        <div class="text-center max-w-xl mx-auto reveal">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">Services &amp;
-            Capabilities</span>
-          <h2 class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            What I bring to your team
+      <!-- ─── 4. ABOUT SECTION (EDITORIAL PROFILE) ─── -->
+      <section
+        id="about"
+        class="relative w-full lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col pb-12 sm:pb-16 lg:pb-0">
+        <!-- Full-Width Section Header Row -->
+        <div
+          class="border-b border-hairline px-4 sm:px-6 lg:px-10 py-10 lg:py-12 reveal-header">
+          <h2
+            class="display-section text-[#0b0b0c] dark:text-[#f4f3ee] reveal-clip">
+            About Me
           </h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
-            A focused skillset combining frontend responsiveness, backend business logic, and practical UI/UX execution.
-          </p>
         </div>
 
-        <div class="mt-10 grid gap-5 md:grid-cols-3 reveal reveal-delay-1">
-
-          <!-- Service 1 -->
-          <div class="glass-panel card-hover rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-xl text-sky-800 dark:text-sky-300 mb-4">
-                💻
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">Full-Stack Development</h3>
-              <p class="mt-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                Building functional web applications from database schemas to interactive frontends using React, PHP, and
-                MySQL.
-              </p>
+        <!-- Full-Width 12-Col Spread -->
+        <div class="grid w-full lg:grid-cols-12 lg:flex-1">
+          <!-- Left Editorial Photography Column (5 Cols — Fully Visible on Mobile & Desktop) -->
+          <div
+            class="flex flex-col border-b lg:border-b-0 lg:border-r border-hairline lg:col-span-5 reveal-media">
+            <div
+              class="editorial-frame relative flex-none h-[24rem] sm:h-[32rem] lg:flex-1 lg:h-auto lg:min-h-[28rem]">
+              <img
+                src="images/4.jpg"
+                alt="Kim Arvin Pinili - About"
+                class="h-full w-full lg:absolute lg:inset-0 object-cover object-[center_60%]" />
             </div>
-            <ul
-              class="mt-5 space-y-1.5 border-t border-slate-200 dark:border-white/10 pt-3 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-1.5">✓ RESTful API Design</li>
-              <li class="flex items-center gap-1.5">✓ Relational Database Modeling</li>
-              <li class="flex items-center gap-1.5">✓ Business Logic &amp; Validations</li>
-            </ul>
+            <div
+              class="flex items-center justify-between border-t border-hairline editorial-surface px-4 sm:px-6 py-3.5 font-mono text-[11px] uppercase tracking-wider">
+              <span
+                class="flex items-center gap-1.5 font-bold text-[#0b0b0c] dark:text-[#f4f3ee]">
+                <svg
+                  class="h-3.5 w-3.5 text-[#0052ff] dark:text-sky-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Cavite, Philippines
+              </span>
+              <span class="font-bold text-neutral-700 dark:text-neutral-300"
+                >B.S. Computer Science</span
+              >
+            </div>
           </div>
 
-          <!-- Service 2 -->
-          <div class="glass-panel card-hover rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-500/30 text-xl text-teal-800 dark:text-teal-300 mb-4">
-                ⚡
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">Frontend Engineering</h3>
-              <p class="mt-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                Creating responsive, accessible, and high-performance user interfaces that work seamlessly across
-                mobile, tablet, and desktop viewports.
-              </p>
-            </div>
-            <ul
-              class="mt-5 space-y-1.5 border-t border-slate-200 dark:border-white/10 pt-3 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-1.5">✓ Modern Component Architecture</li>
-              <li class="flex items-center gap-1.5">✓ Tailwind CSS &amp; Clean Styling</li>
-              <li class="flex items-center gap-1.5">✓ Cross-Device Responsiveness</li>
-            </ul>
-          </div>
+          <!-- Right Narrative + 3 Engineering Pillars (7 Cols) -->
+          <div class="flex flex-col justify-between lg:col-span-7">
+            <div class="px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-10 lg:py-14">
+              <h3
+                class="display-sub text-[#0b0b0c] dark:text-[#f4f3ee] reveal-clip">
+                Passionate about technology, clean architecture, and
+                <span
+                  class="font-editorial-serif font-normal text-[1.12em] text-[#0052ff] dark:text-sky-400"
+                  >practical solutions.</span
+                >
+              </h3>
 
-          <!-- Service 3 -->
-          <div class="glass-panel card-hover rounded-xl p-5 flex flex-col justify-between">
-            <div>
               <div
-                class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/30 text-xl text-amber-800 dark:text-amber-300 mb-4">
-                🎨
+                class="mt-6 space-y-4 max-w-2xl text-base sm:text-[1.0625rem] leading-relaxed text-neutral-800 dark:text-neutral-200 reveal-fade reveal-delay-1">
+                <p>
+                  I am a graduating Computer Science student focused on software
+                  engineering and full-stack web development. I take pride in
+                  translating complex requirements into organized, functional,
+                  and user-friendly digital tools.
+                </p>
+                <p>
+                  My hands-on experience includes developing full-stack web
+                  systems from database architecture to responsive UI. I treat
+                  every project as an opportunity to build software that is
+                  maintainable, scalable, and easy for end-users to navigate.
+                </p>
               </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">UI/UX &amp; Prototyping</h3>
-              <p class="mt-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                Translating real-world user workflows into clean, intuitive digital experiences with proper hierarchy,
-                spacing, and micro-interactions.
-              </p>
             </div>
-            <ul
-              class="mt-5 space-y-1.5 border-t border-slate-200 dark:border-white/10 pt-3 text-xs text-slate-800 dark:text-slate-200 font-medium">
-              <li class="flex items-center gap-1.5">✓ Figma Layouts &amp; Mockups</li>
-              <li class="flex items-center gap-1.5">✓ Intuitive Navigation &amp; Workflows</li>
-              <li class="flex items-center gap-1.5">✓ User-Centered Problem Solving</li>
-            </ul>
-          </div>
 
+            <!-- 3 Core Engineering Pillars (Flush Architectural Hairline Grid) -->
+            <div
+              class="grid sm:grid-cols-3 border-t border-hairline reveal-stagger">
+              <!-- Pillar 1 -->
+              <div
+                class="grid-cell-interactive border-b sm:border-b-0 sm:border-r border-hairline p-6 lg:p-8">
+                <svg
+                  class="h-5 w-5 text-[#0052ff] dark:text-sky-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+                <h4
+                  class="mt-5 font-display text-base font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  Clean Code
+                </h4>
+                <p
+                  class="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  Committed to modular structure, readability, and DRY
+                  principles.
+                </p>
+              </div>
+
+              <!-- Pillar 2 -->
+              <div
+                class="grid-cell-interactive border-b sm:border-b-0 sm:border-r border-hairline p-6 lg:p-8">
+                <svg
+                  class="h-5 w-5 text-[#0052ff] dark:text-sky-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <h4
+                  class="mt-5 font-display text-base font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  Problem Solving
+                </h4>
+                <p
+                  class="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  Focusing on the root cause to build durable, scalable
+                  solutions.
+                </p>
+              </div>
+
+              <!-- Pillar 3 -->
+              <div class="grid-cell-interactive p-6 lg:p-8">
+                <svg
+                  class="h-5 w-5 text-[#0052ff] dark:text-sky-400"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                <h4
+                  class="mt-5 font-display text-base font-bold uppercase tracking-tight text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  Continuous Growth
+                </h4>
+                <p
+                  class="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  Always learning modern tools, frameworks, and engineering
+                  standards.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ─── 6. CONTACT SECTION ─── -->
-    <section id="contact" class="section-divider relative px-5 py-16 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-        <div class="glass-panel rounded-2xl p-6 lg:p-10 shadow-lg reveal">
-          <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <!-- ─── 5. CONTACT SECTION (MONUMENTAL EDITORIAL CLOSING SPREAD) ─── -->
+      <section
+        id="contact"
+        class="section-divider relative w-full lg:min-h-[calc(100svh-4rem)] lg:flex lg:flex-col">
+        <!-- Oversized Full-Width CTA Band -->
+        <div
+          class="border-b border-hairline px-4 sm:px-6 lg:px-10 py-10 lg:py-14 reveal-header">
+          <h2
+            class="display-section text-[#0b0b0c] dark:text-[#f4f3ee] reveal-clip">
+            Let's build
+            <span
+              class="font-editorial-serif font-normal normal-case tracking-normal text-[1.12em]"
+              >something great</span
+            >
+            together.
+          </h2>
+        </div>
 
-            <!-- Left Info Panel (5 cols) -->
-            <div class="lg:col-span-5">
-              <span class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">Get In Touch</span>
-              <h2
-                class="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Let's build something great together.
-              </h2>
-              <p class="mt-3 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                I am actively seeking entry-level software engineering and web development opportunities. Whether you
-                have an open role, a project to collaborate on, or just want to connect, feel free to reach out.
+        <!-- Full-Width 12-Col Contact Spread -->
+        <div class="grid w-full lg:grid-cols-12 lg:flex-1">
+          <!-- Left Contact Details & Social Matrix (5 Cols) -->
+          <div
+            class="flex flex-col justify-between lg:col-span-5 lg:border-r border-hairline">
+            <div class="px-4 sm:px-6 lg:px-10 py-8 lg:py-12 reveal-fade">
+              <p
+                class="text-base sm:text-lg leading-relaxed text-neutral-800 dark:text-neutral-200">
+                I am actively seeking entry-level software engineering and web
+                development opportunities. Whether you have an open role, a
+                project to collaborate on, or just want to connect, feel free to
+                reach out.
               </p>
+            </div>
 
-              <!-- Contact Info Items -->
-              <div class="mt-6 space-y-3.5">
-                <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-sky-700 dark:text-sky-400">
-                    📧
-                  </div>
-                  <div>
-                    <div class="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Email</div>
-                    <a href="mailto:kimarvinchosen@gmail.com"
-                      class="font-bold text-slate-900 dark:text-white hover:text-sky-700 dark:hover:text-sky-400 transition-colors">
-                      kimarvinchosen@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-sky-700 dark:text-sky-400">
-                    📱
-                  </div>
-                  <div>
-                    <div class="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Phone</div>
-                    <span class="font-bold text-slate-900 dark:text-white">+63 961 423 9893</span>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200">
-                  <div
-                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-sky-700 dark:text-sky-400">
-                    📍
-                  </div>
-                  <div>
-                    <div class="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Location</div>
-                    <span class="font-bold text-slate-900 dark:text-white">Cavite, Philippines</span>
-                  </div>
-                </div>
+            <!-- Hairline Contact Directory -->
+            <div
+              class="border-t border-hairline divide-y divide-[var(--border-hairline)] reveal-stagger">
+              <div
+                class="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-4 editorial-surface">
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                  Email
+                </span>
+                <a
+                  href="mailto:kimarvinchosen@gmail.com"
+                  class="font-mono text-xs sm:text-sm font-bold text-[#0b0b0c] dark:text-[#f4f3ee] hover:text-[#0052ff] dark:hover:text-sky-400 transition-colors break-all text-right">
+                  kimarvinchosen@gmail.com
+                </a>
               </div>
-
-              <!-- Social Links -->
-              <div class="mt-6 border-t border-slate-200 dark:border-white/10 pt-5">
-                <div
-                  class="text-[11px] uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2.5 font-bold">
-                  Connect on Social</div>
-                <div class="flex flex-wrap gap-2">
-                  <!-- GitHub -->
-                  <a href="https://github.com/kimchosen" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all hover:border-slate-400 dark:hover:border-white/20 hover:bg-slate-50 dark:hover:bg-white/10 shadow-2xs">
-                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
-                      <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z" />
-                    </svg>
-                    <span>GitHub</span>
-                  </a>
-
-                  <!-- Facebook -->
-                  <a href="https://facebook.com/chosenqt/" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all hover:border-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:text-sky-800 dark:hover:text-sky-300 shadow-2xs">
-                    <svg class="h-3.5 w-3.5 text-sky-700 dark:text-sky-400" fill="currentColor" viewBox="0 0 24 24">
-                      <path
-                        d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z" />
-                    </svg>
-                    <span>Facebook</span>
-                  </a>
-
-                  <!-- Instagram -->
-                  <a href="https://www.instagram.com/kmrvnnn/" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 transition-all hover:border-fuchsia-400 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/40 hover:text-fuchsia-800 dark:hover:text-fuchsia-300 shadow-2xs">
-                    <svg class="h-3.5 w-3.5 text-fuchsia-700 dark:text-fuchsia-400" fill="currentColor"
-                      viewBox="0 0 24 24">
-                      <path
-                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                    </svg>
-                    <span>Instagram</span>
-                  </a>
-                </div>
+              <div
+                class="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-4 editorial-surface">
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                  Phone
+                </span>
+                <span
+                  class="font-mono text-xs sm:text-sm font-bold text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  +63 961 423 9893
+                </span>
+              </div>
+              <div
+                class="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-4 editorial-surface">
+                <span
+                  class="font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                  Location
+                </span>
+                <span
+                  class="font-mono text-xs sm:text-sm font-bold text-[#0b0b0c] dark:text-[#f4f3ee]">
+                  Cavite, Philippines
+                </span>
               </div>
             </div>
 
-            <!-- Right Contact Form (7 cols) -->
-            <div class="lg:col-span-7">
-              <form id="contact-form" class="space-y-3.5">
-                <div class="grid gap-3.5 sm:grid-cols-2">
-                  <div>
-                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Your Name *</label>
-                    <input type="text" name="name" class="input-clean" placeholder="e.g. John Doe" required />
+            <!-- Flush 3-Col Social Link Row -->
+            <div
+              class="grid grid-cols-3 border-t border-hairline font-mono text-xs font-bold uppercase tracking-wider">
+              <a
+                href="https://github.com/kimchosen"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link-btn flex items-center justify-center gap-1.5 border-r border-hairline py-4 text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b]">
+                <svg
+                  class="social-bg-icon"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.98-.399 3-.404 1.02.005 2.04.138 3 .404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                </svg>
+                <span class="relative z-[1]">GitHub</span>
+                <span class="relative z-[1]" aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                href="https://facebook.com/chosenqt/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link-btn flex items-center justify-center gap-1.5 border-r border-hairline py-4 text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b]">
+                <svg
+                  class="social-bg-icon"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true">
+                  <path
+                    d="M22.675 0h-21.35C.595 0 0 .595 0 1.325v21.351C0 23.405.595 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.325-.595 1.325-1.324V1.325C24 .595 23.405 0 22.675 0z" />
+                </svg>
+                <span class="relative z-[1]">Facebook</span>
+                <span class="relative z-[1]" aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                href="https://www.instagram.com/kmrvnnn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link-btn flex items-center justify-center gap-1.5 py-4 text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b]">
+                <svg
+                  class="social-bg-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none" />
+                </svg>
+                <span class="relative z-[1]">Instagram</span>
+                <span class="relative z-[1]" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Contact Form (7 Cols) -->
+          <div
+            class="border-t lg:border-t-0 border-hairline editorial-surface lg:col-span-7 flex flex-col reveal-fade reveal-delay-1">
+            <form
+              id="contact-form"
+              class="flex-1 flex flex-col justify-between">
+              <div
+                class="flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-10 xl:px-14 py-8 lg:py-10">
+                <div class="space-y-5">
+                  <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        class="block font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-2">
+                        Your Name *
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        class="input-clean"
+                        placeholder="e.g. John Doe"
+                        required />
+                    </div>
+                    <div>
+                      <label
+                        class="block font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-2">
+                        Your Email *
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        class="input-clean"
+                        placeholder="e.g. john@example.com"
+                        required />
+                    </div>
                   </div>
+
                   <div>
-                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Your Email *</label>
-                    <input type="email" name="email" class="input-clean" placeholder="e.g. john@example.com"
-                      required />
+                    <label
+                      class="block font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-2">
+                      Subject
+                    </label>
+                    <input
+                      type="text"
+                      name="subject"
+                      class="input-clean"
+                      placeholder="e.g. Job Opportunity / Project Inquiry" />
                   </div>
-                </div>
 
-                <div>
-                  <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Subject</label>
-                  <input type="text" name="subject" class="input-clean"
-                    placeholder="e.g. Job Opportunity / Project Inquiry" />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1">Message *</label>
-                  <textarea name="message" rows="4" class="input-clean" placeholder="Write your message here..."
-                    required></textarea>
-                </div>
-
-                <div>
-                  <button type="submit" class="btn-primary w-full sm:w-auto">
-                    <span>Send Message</span>
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </button>
+                  <div>
+                    <label
+                      class="block font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-700 dark:text-neutral-300 mb-2">
+                      Message *
+                    </label>
+                    <textarea
+                      name="message"
+                      rows="5"
+                      class="input-clean"
+                      placeholder="Write your message here..."
+                      required></textarea>
+                  </div>
                 </div>
 
                 <div class="form-status" aria-live="polite"></div>
-              </form>
-            </div>
+              </div>
 
+              <!-- Flush Bottom Action Bar (Aligned with Left Social Row) -->
+              <div class="flex justify-end">
+                <button
+                  type="submit"
+                  class="group inline-flex items-center justify-center gap-2.5 bg-[#0b0b0c] text-[#f4f3ee] dark:bg-[#f4f3ee] dark:text-[#0a0a0b] px-7 sm:px-9 py-4 font-mono text-xs font-bold uppercase tracking-wider leading-4 transition-colors hover:bg-[#0052ff] hover:text-white dark:hover:bg-sky-400 dark:hover:text-[#0a0a0b] cursor-pointer">
+                  <span>Send Message</span>
+                  <svg
+                    class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-  </main>
-
-  <!-- ─── FOOTER ─── -->
-  <footer
-    class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#090d16] px-5 py-8 text-xs text-slate-600 dark:text-slate-400 font-medium">
-    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 sm:flex-row">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-slate-900 dark:text-white">Kim Arvin Pinili</span>
-        <span>&bull;</span>
-        <span class="text-slate-700 dark:text-slate-300 font-semibold">Aspiring Web Developer</span>
-      </div>
-
-      <div class="flex items-center gap-5">
-        <a href="#home" class="hover:text-slate-950 dark:hover:text-white transition-colors font-medium">Home</a>
-        <a href="#about" class="hover:text-slate-950 dark:hover:text-white transition-colors font-medium">About</a>
-        <a href="#skills" class="hover:text-slate-950 dark:hover:text-white transition-colors font-medium">Skills</a>
-        <a href="#projects" class="hover:text-slate-950 dark:hover:text-white transition-colors font-medium">Projects</a>
-        <a href="#services" class="hover:text-slate-950 dark:hover:text-white transition-colors font-medium">Services</a>
-        <a href="#contact" class="hover:text-slate-950 dark:hover:text-white transition-colors font-medium">Contact</a>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER — MONUMENTAL EDITORIAL COLOPHON
+       ═══════════════════════════════════════════════════════════════════════ -->
+    <footer class="section-divider w-full bg-[#0b0b0c] text-[#f4f3ee]">
+      <!-- Oversized Footer Signature -->
+      <div
+        class="border-b border-white/15 px-4 sm:px-6 lg:px-10 py-8 lg:py-12 overflow-hidden">
+        <div
+          class="font-display font-bold uppercase tracking-tighter leading-[0.88] text-[clamp(2.2rem,9.2vw,9.5rem)] text-[#f4f3ee] select-none">
+          Kim Arvin Pinili
+        </div>
       </div>
 
-      <div class="text-slate-600 dark:text-slate-400">
-        &copy; 2026 Kim Arvin Pinili. All rights reserved.
+      <!-- Bottom Colophon Strip -->
+      <div
+        class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-6 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+        <div class="text-[#f4f3ee] font-bold">
+          Aspiring Web Developer &bull; Cavite, PH
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#home" class="hover:text-white transition-colors">Home</a>
+          <a href="#work" class="hover:text-white transition-colors">Work</a>
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#contact" class="hover:text-white transition-colors"
+            >Contact</a
+          >
+        </div>
+
+        <div>&copy; 2026 Kim Arvin Pinili. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <!-- Project Editorial Detail View Overlay (Overview & Solution) -->
+    <div
+      id="project-detail-view"
+      class="project-detail-overlay fixed inset-0 z-[90] hidden overflow-y-auto bg-[var(--bg-base)] text-[var(--text-primary)]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-title">
+      <!-- Sticky Editorial Top Bar -->
+      <div
+        class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-hairline bg-[var(--bg-base)]/95 px-4 sm:px-6 lg:px-10 py-3.5 backdrop-blur-md">
+        <button
+          type="button"
+          id="detail-back-btn"
+          class="inline-flex items-center gap-2 border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b] cursor-pointer">
+          <span aria-hidden="true">&#8592;</span>
+          <span>Back to Projects</span>
+        </button>
+
+        <span
+          id="detail-header-tag"
+          class="hidden sm:inline-block font-mono text-[11px] font-bold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+        </span>
+
+        <button
+          type="button"
+          id="detail-switch-btn"
+          class="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-[#0052ff] dark:text-sky-400 hover:underline cursor-pointer">
+          <span id="detail-switch-label"></span>
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+      </div>
+
+      <!-- Detail Editorial Spread -->
+      <div class="detail-body w-full">
+        <!-- Full-Width Header Band -->
+        <div
+          class="grid w-full border-b border-hairline lg:grid-cols-12 editorial-surface">
+          <div
+            class="px-4 sm:px-6 lg:px-10 py-8 lg:py-12 lg:col-span-8 lg:border-r border-hairline">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="detail-badge" class="badge-pill"></span>
+              <span
+                id="detail-category"
+                class="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+              </span>
+            </div>
+            <h2
+              id="detail-title"
+              class="display-section mt-4 text-[#0b0b0c] dark:text-[#f4f3ee]"></h2>
+          </div>
+
+          <div
+            class="flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-6 lg:py-12 lg:col-span-4 border-t lg:border-t-0 border-hairline">
+            <div>
+              <div
+                class="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                Technology &amp; Scope
+              </div>
+              <div
+                id="detail-stack"
+                class="mt-3 flex flex-wrap gap-2 font-mono text-xs font-bold uppercase"></div>
+            </div>
+            <div
+              id="detail-meta"
+              class="mt-6 pt-4 border-t border-hairline font-mono text-[11px] text-neutral-600 dark:text-neutral-400"></div>
+          </div>
+        </div>
+
+        <!-- 50 / 50 Overview & Solution Split -->
+        <div class="grid w-full border-b border-hairline lg:grid-cols-2">
+          <div
+            class="px-4 sm:px-6 lg:px-10 py-8 lg:py-14 lg:border-r border-hairline">
+            <div
+              class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0052ff] dark:text-sky-400">
+              Overview
+            </div>
+            <h3 class="display-sub mt-3 text-[#0b0b0c] dark:text-[#f4f3ee]">
+              What the project is
+            </h3>
+            <p
+              id="detail-overview"
+              class="mt-4 text-base sm:text-lg leading-relaxed text-neutral-800 dark:text-neutral-200"></p>
+          </div>
+
+          <div
+            class="px-4 sm:px-6 lg:px-10 py-8 lg:py-14 border-t lg:border-t-0 border-hairline editorial-surface">
+            <div
+              class="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0052ff] dark:text-sky-400">
+              Solution
+            </div>
+            <h3 class="display-sub mt-3 text-[#0b0b0c] dark:text-[#f4f3ee]">
+              How the problem was solved
+            </h3>
+            <p
+              id="detail-solution"
+              class="mt-4 text-base sm:text-lg leading-relaxed text-neutral-800 dark:text-neutral-200"></p>
+          </div>
+        </div>
+
+        <!-- Key Implementation Pillars -->
+        <div
+          id="detail-highlights-grid"
+          class="grid w-full border-b border-hairline md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]"></div>
+
+        <!-- Interactive / Visual Stage -->
+        <div
+          id="detail-visual-container"
+          class="w-full border-b border-hairline px-4 sm:px-6 lg:px-10 py-8 lg:py-12 editorial-elevated"></div>
+
+        <!-- Bottom Return & Contact Controls -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-8 lg:py-10 editorial-surface">
+          <button
+            type="button"
+            id="detail-back-bottom-btn"
+            class="inline-flex items-center gap-2 border border-[#0b0b0c] dark:border-[#f4f3ee]/30 px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-[#0b0b0c] dark:text-[#f4f3ee] transition-colors hover:bg-[#0b0b0c] hover:text-[#f4f3ee] dark:hover:bg-[#f4f3ee] dark:hover:text-[#0a0a0b] cursor-pointer">
+            <span aria-hidden="true">&#8592;</span>
+            <span>Back to Projects</span>
+          </button>
+
+          <button
+            type="button"
+            id="detail-contact-cta"
+            class="inline-flex items-center gap-2 bg-[#0b0b0c] text-[#f4f3ee] dark:bg-[#f4f3ee] dark:text-[#0a0a0b] px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-85 cursor-pointer">
+            <span>Discuss This Project</span>
+            <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
       </div>
     </div>
-  </footer>
 
-  <!-- Full-Screen Image Lightbox Modal -->
-  <div id="image-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-md">
-    <button type="button" id="lightbox-close" aria-label="Close full-screen preview"
-      class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20 transition-colors">
-      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-    <div class="max-w-5xl w-full overflow-hidden rounded-xl border border-white/15 bg-slate-900 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 bg-slate-950 px-4 py-2.5">
-        <span id="lightbox-caption" class="text-xs sm:text-sm font-bold text-white">Chairperson Dashboard</span>
-        <span class="text-[11px] text-slate-400">Press ESC or click outside to close</span>
+    <!-- Full-Screen Image Lightbox Modal -->
+    <div
+      id="image-lightbox"
+      class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0a0a0b]/95 p-4 backdrop-blur-md">
+      <button
+        type="button"
+        id="lightbox-close"
+        aria-label="Close full-screen preview"
+        class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center border border-white/25 bg-black text-white hover:bg-white hover:text-black transition-colors">
+        <svg
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div
+        class="max-w-6xl w-full overflow-hidden border border-white/20 bg-[#0b0b0c] shadow-2xl">
+        <div
+          class="flex items-center justify-between border-b border-white/15 bg-black px-4 py-3 font-mono">
+          <span
+            id="lightbox-caption"
+            class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
+            Chairperson Dashboard
+          </span>
+          <span class="text-[11px] text-neutral-400"
+            >ESC / Click outside to close</span
+          >
+        </div>
+        <img
+          id="lightbox-img"
+          src="images/media__1781340880330.png"
+          alt="Project Full Screen Preview"
+          class="max-h-[82vh] w-full object-contain bg-black" />
       </div>
-      <img id="lightbox-img" src="images/media__1781340880330.png" alt="Project Full Screen Preview"
-        class="max-h-[80vh] w-full object-contain bg-slate-950" />
     </div>
-  </div>
 
-  <!-- Scripts -->
-  <script src="script.js"></script>
-</body>
-
+    <!-- Scripts -->
+    <script src="script.js"></script>
+  </body>
 </html>
